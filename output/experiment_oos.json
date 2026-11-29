@@ -1,0 +1,395 @@
+[
+ {
+  "name": "基线",
+  "kw": {
+   "rule": "to-expiry"
+  },
+  "full": {
+   "rounds": 142,
+   "total_pnl": 9047.02,
+   "win_rate": 0.7042,
+   "profit_loss_ratio": 0.5866,
+   "max_drawdown": 4768.92,
+   "avg_return_on_risk": 0.1095,
+   "calmar": 1.9
+  },
+  "is": {
+   "rounds": 83,
+   "total_pnl": 7939.6,
+   "win_rate": 0.7349,
+   "max_drawdown": 2983.17,
+   "calmar": 2.66
+  },
+  "oos": {
+   "rounds": 60,
+   "total_pnl": 1157.05,
+   "win_rate": 0.6667,
+   "max_drawdown": 4570.02,
+   "calmar": 0.25
+  }
+ },
+ {
+  "name": "到期前3天",
+  "kw": {
+   "rule": "to-expiry",
+   "exit_before": 3
+  },
+  "full": {
+   "rounds": 142,
+   "total_pnl": 6327.16,
+   "win_rate": 0.669,
+   "profit_loss_ratio": 0.6579,
+   "max_drawdown": 3308.68,
+   "avg_return_on_risk": 0.0701,
+   "calmar": 1.91
+  },
+  "is": {
+   "rounds": 83,
+   "total_pnl": 6814.09,
+   "win_rate": 0.6867,
+   "max_drawdown": 2292.78,
+   "calmar": 2.97
+  },
+  "oos": {
+   "rounds": 60,
+   "total_pnl": -437.3,
+   "win_rate": 0.65,
+   "max_drawdown": 2388.08,
+   "calmar": -0.18
+  }
+ },
+ {
+  "name": "到期前4天",
+  "kw": {
+   "rule": "to-expiry",
+   "exit_before": 4
+  },
+  "full": {
+   "rounds": 142,
+   "total_pnl": 8330.56,
+   "win_rate": 0.6761,
+   "profit_loss_ratio": 0.7213,
+   "max_drawdown": 2389.97,
+   "avg_return_on_risk": 0.091,
+   "calmar": 3.49
+  },
+  "is": {
+   "rounds": 83,
+   "total_pnl": 7580.48,
+   "win_rate": 0.7108,
+   "max_drawdown": 1657.59,
+   "calmar": 4.57
+  },
+  "oos": {
+   "rounds": 60,
+   "total_pnl": 799.71,
+   "win_rate": 0.6333,
+   "max_drawdown": 2082.25,
+   "calmar": 0.38
+  }
+ },
+ {
+  "name": "到期前5天",
+  "kw": {
+   "rule": "to-expiry",
+   "exit_before": 5
+  },
+  "full": {
+   "rounds": 142,
+   "total_pnl": 8965.96,
+   "win_rate": 0.662,
+   "profit_loss_ratio": 0.7984,
+   "max_drawdown": 1737.61,
+   "avg_return_on_risk": 0.0966,
+   "calmar": 5.16
+  },
+  "is": {
+   "rounds": 83,
+   "total_pnl": 6997.55,
+   "win_rate": 0.6747,
+   "max_drawdown": 1593.0,
+   "calmar": 4.39
+  },
+  "oos": {
+   "rounds": 60,
+   "total_pnl": 2018.04,
+   "win_rate": 0.65,
+   "max_drawdown": 1611.01,
+   "calmar": 1.25
+  }
+ },
+ {
+  "name": "到期前6天",
+  "kw": {
+   "rule": "to-expiry",
+   "exit_before": 6
+  },
+  "full": {
+   "rounds": 142,
+   "total_pnl": 9908.43,
+   "win_rate": 0.6549,
+   "profit_loss_ratio": 0.9029,
+   "max_drawdown": 1543.75,
+   "avg_return_on_risk": 0.1082,
+   "calmar": 6.42
+  },
+  "is": {
+   "rounds": 83,
+   "total_pnl": 7606.91,
+   "win_rate": 0.6867,
+   "max_drawdown": 1448.79,
+   "calmar": 5.25
+  },
+  "oos": {
+   "rounds": 60,
+   "total_pnl": 2351.15,
+   "win_rate": 0.6167,
+   "max_drawdown": 1417.15,
+   "calmar": 1.66
+  }
+ },
+ {
+  "name": "到期前7天",
+  "kw": {
+   "rule": "to-expiry",
+   "exit_before": 7
+  },
+  "full": {
+   "rounds": 142,
+   "total_pnl": 9575.98,
+   "win_rate": 0.6761,
+   "profit_loss_ratio": 0.8353,
+   "max_drawdown": 1502.16,
+   "avg_return_on_risk": 0.1021,
+   "calmar": 6.37
+  },
+  "is": {
+   "rounds": 83,
+   "total_pnl": 7692.36,
+   "win_rate": 0.6988,
+   "max_drawdown": 1335.0,
+   "calmar": 5.76
+  },
+  "oos": {
+   "rounds": 60,
+   "total_pnl": 1933.25,
+   "win_rate": 0.65,
+   "max_drawdown": 1375.56,
+   "calmar": 1.41
+  }
+ },
+ {
+  "name": "权利金>=25%",
+  "kw": {
+   "rule": "to-expiry",
+   "min_credit_ratio": 0.25
+  },
+  "full": {
+   "rounds": 128,
+   "total_pnl": 8271.26,
+   "win_rate": 0.6953,
+   "profit_loss_ratio": 0.6085,
+   "max_drawdown": 4238.05,
+   "avg_return_on_risk": 0.1122,
+   "calmar": 1.95
+  },
+  "is": {
+   "rounds": 75,
+   "total_pnl": 7111.97,
+   "win_rate": 0.72,
+   "max_drawdown": 2160.57,
+   "calmar": 3.29
+  },
+  "oos": {
+   "rounds": 54,
+   "total_pnl": 1208.92,
+   "win_rate": 0.6667,
+   "max_drawdown": 4039.14,
+   "calmar": 0.3
+  }
+ },
+ {
+  "name": "权利金>=30%",
+  "kw": {
+   "rule": "to-expiry",
+   "min_credit_ratio": 0.3
+  },
+  "full": {
+   "rounds": 101,
+   "total_pnl": 10123.63,
+   "win_rate": 0.7129,
+   "profit_loss_ratio": 0.6783,
+   "max_drawdown": 2543.1,
+   "avg_return_on_risk": 0.1705,
+   "calmar": 3.98
+  },
+  "is": {
+   "rounds": 67,
+   "total_pnl": 7140.37,
+   "win_rate": 0.7313,
+   "max_drawdown": 2543.1,
+   "calmar": 2.81
+  },
+  "oos": {
+   "rounds": 35,
+   "total_pnl": 3032.89,
+   "win_rate": 0.6857,
+   "max_drawdown": 2169.19,
+   "calmar": 1.4
+  }
+ },
+ {
+  "name": "权利金>=35%",
+  "kw": {
+   "rule": "to-expiry",
+   "min_credit_ratio": 0.35
+  },
+  "full": {
+   "rounds": 73,
+   "total_pnl": 9334.84,
+   "win_rate": 0.726,
+   "profit_loss_ratio": 0.7492,
+   "max_drawdown": 1856.1,
+   "avg_return_on_risk": 0.224,
+   "calmar": 5.03
+  },
+  "is": {
+   "rounds": 54,
+   "total_pnl": 6248.37,
+   "win_rate": 0.7222,
+   "max_drawdown": 1856.1,
+   "calmar": 3.37
+  },
+  "oos": {
+   "rounds": 20,
+   "total_pnl": 2456.45,
+   "win_rate": 0.7,
+   "max_drawdown": 1507.19,
+   "calmar": 1.63
+  }
+ },
+ {
+  "name": "前5天+权利金>=25%",
+  "kw": {
+   "rule": "to-expiry",
+   "exit_before": 5,
+   "min_credit_ratio": 0.25
+  },
+  "full": {
+   "rounds": 128,
+   "total_pnl": 7837.05,
+   "win_rate": 0.6484,
+   "profit_loss_ratio": 0.8257,
+   "max_drawdown": 1803.61,
+   "avg_return_on_risk": 0.0963,
+   "calmar": 4.35
+  },
+  "is": {
+   "rounds": 75,
+   "total_pnl": 5759.33,
+   "win_rate": 0.6533,
+   "max_drawdown": 1593.0,
+   "calmar": 3.62
+  },
+  "oos": {
+   "rounds": 54,
+   "total_pnl": 2127.35,
+   "win_rate": 0.6481,
+   "max_drawdown": 1677.01,
+   "calmar": 1.27
+  }
+ },
+ {
+  "name": "前5天+权利金>=30%",
+  "kw": {
+   "rule": "to-expiry",
+   "exit_before": 5,
+   "min_credit_ratio": 0.3
+  },
+  "full": {
+   "rounds": 101,
+   "total_pnl": 8217.18,
+   "win_rate": 0.6634,
+   "profit_loss_ratio": 0.8896,
+   "max_drawdown": 2061.6,
+   "avg_return_on_risk": 0.1299,
+   "calmar": 3.99
+  },
+  "is": {
+   "rounds": 67,
+   "total_pnl": 5240.36,
+   "win_rate": 0.6567,
+   "max_drawdown": 2061.6,
+   "calmar": 2.54
+  },
+  "oos": {
+   "rounds": 35,
+   "total_pnl": 3026.45,
+   "win_rate": 0.6857,
+   "max_drawdown": 1014.0,
+   "calmar": 2.98
+  }
+ },
+ {
+  "name": "前6天+权利金>=25%",
+  "kw": {
+   "rule": "to-expiry",
+   "exit_before": 6,
+   "min_credit_ratio": 0.25
+  },
+  "full": {
+   "rounds": 128,
+   "total_pnl": 8888.58,
+   "win_rate": 0.6484,
+   "profit_loss_ratio": 0.9123,
+   "max_drawdown": 1513.75,
+   "avg_return_on_risk": 0.1102,
+   "calmar": 5.87
+  },
+  "is": {
+   "rounds": 75,
+   "total_pnl": 6412.19,
+   "win_rate": 0.6667,
+   "max_drawdown": 1418.0,
+   "calmar": 4.52
+  },
+  "oos": {
+   "rounds": 54,
+   "total_pnl": 2526.02,
+   "win_rate": 0.6296,
+   "max_drawdown": 1387.15,
+   "calmar": 1.82
+  }
+ },
+ {
+  "name": "前6天+权利金>=30%",
+  "kw": {
+   "rule": "to-expiry",
+   "exit_before": 6,
+   "min_credit_ratio": 0.3
+  },
+  "full": {
+   "rounds": 101,
+   "total_pnl": 9163.46,
+   "win_rate": 0.6634,
+   "profit_loss_ratio": 1.0096,
+   "max_drawdown": 1934.46,
+   "avg_return_on_risk": 0.146,
+   "calmar": 4.74
+  },
+  "is": {
+   "rounds": 67,
+   "total_pnl": 6082.36,
+   "win_rate": 0.6716,
+   "max_drawdown": 1934.46,
+   "calmar": 3.14
+  },
+  "oos": {
+   "rounds": 35,
+   "total_pnl": 3130.73,
+   "win_rate": 0.6571,
+   "max_drawdown": 813.0,
+   "calmar": 3.85
+  }
+ }
+]

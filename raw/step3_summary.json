@@ -1,0 +1,15 @@
+{
+ "n_contracts": 5098,
+ "n_bars": 364977,
+ "empty_contracts": [],
+ "errors": [],
+ "bad_close_bars": 1440,
+ "off_calendar_bars": 320,
+ "off_life_bars": 1591,
+ "qc_flags": {
+  "close_missing": 136,
+  "ok": 361490,
+  "high_below_close": 1043,
+  "low_above_close": 397
+ }
+}

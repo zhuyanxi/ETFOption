@@ -1,0 +1,168 @@
+2026-11-27 21:08:18,478 INFO eastmoney fqt=0 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:18,701 INFO eastmoney fqt=1 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:18,815 INFO eastmoney fqt=2 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:19,206 INFO dividends parsed: 19, splits parsed: 1
+2026-11-27 21:08:19,247 INFO factor diff em-vs-calc: median=0.99986 p99=1.00000 max=1.00000
+2026-11-27 21:08:19,293 INFO wrote /Volumes/Extend1T/DSH/ETFOption/raw/etf_510050_daily.csv (5290 rows)
+2026-11-27 21:08:19,293 INFO wrote dividend json: 19 dividends, 1 splits
+2026-11-27 21:08:29,901 INFO eastmoney fqt=0 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:30,064 INFO eastmoney fqt=1 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:30,211 INFO eastmoney fqt=2 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:30,778 INFO dividends parsed: 19, splits parsed: 1
+2026-11-27 21:08:30,816 INFO adjust on 2006-05-19: dividend=1.0000 prev_close=1.105 factor -> 10.52380952
+2026-11-27 21:08:30,816 INFO adjust on 2006-11-16: dividend=1.0000 prev_close=1.333 factor -> 42.12684113
+2026-11-27 21:08:30,816 INFO adjust on 2008-11-19: dividend=1.0000 prev_close=1.495 factor -> 127.23157068
+2026-11-27 21:08:30,817 INFO adjust on 2010-11-16: dividend=1.0000 prev_close=2.141 factor -> 238.74039686
+2026-11-27 21:08:30,817 INFO adjust on 2012-05-16: dividend=1.0000 prev_close=1.811 factor -> 533.11819817
+2026-11-27 21:08:30,817 INFO adjust on 2012-11-13: dividend=1.0000 prev_close=1.636 factor -> 1371.35435881
+2026-11-27 21:08:30,817 INFO adjust on 2013-11-15: dividend=1.0000 prev_close=1.622 factor -> 3576.10413181
+2026-11-27 21:08:30,818 INFO adjust on 2014-11-17: dividend=1.0000 prev_close=1.774 factor -> 8196.39370779
+2026-11-27 21:08:30,818 INFO adjust on 2016-11-29: dividend=1.0000 prev_close=2.460 factor -> 13810.36200080
+2026-11-27 21:08:30,818 INFO adjust on 2017-11-28: dividend=1.0000 prev_close=2.966 factor -> 20834.96118737
+2026-11-27 21:08:30,818 INFO adjust on 2018-12-03: dividend=1.0000 prev_close=2.474 factor -> 34969.94164013
+2026-11-27 21:08:30,819 INFO adjust on 2019-12-02: dividend=1.0000 prev_close=2.938 factor -> 53014.28717168
+2026-11-27 21:08:30,819 INFO adjust on 2020-11-30: dividend=1.0000 prev_close=3.557 factor -> 73747.28958532
+2026-11-27 21:08:30,819 INFO adjust on 2021-11-29: dividend=1.0000 prev_close=3.223 factor -> 106921.95876450
+2026-11-27 21:08:30,819 INFO adjust on 2022-12-01: dividend=1.0000 prev_close=2.645 factor -> 171920.10998911
+2026-11-27 21:08:30,819 INFO adjust on 2023-11-27: dividend=1.0000 prev_close=2.467 factor -> 289111.73234025
+2026-11-27 21:08:30,819 INFO adjust on 2024-12-02: dividend=1.0000 prev_close=2.732 factor -> 456035.36533115
+2026-11-27 21:08:30,820 INFO adjust on 2025-12-17: dividend=1.0000 prev_close=3.103 factor -> 672885.27751905
+2026-11-27 21:08:30,821 INFO factor em-vs-calc: median=0.99986 p99=1.00000 max=1.00000  (em_hfq is rounded to 0.001)
+2026-11-27 21:08:30,821 INFO final factor: calc=672885.277519  em_implied=1.269075
+2026-11-27 21:08:30,869 INFO wrote /Volumes/Extend1T/DSH/ETFOption/raw/etf_510050_daily.csv (5290 rows)
+2026-11-27 21:08:30,871 INFO wrote dividend json: 19 dividends, 1 splits
+2026-11-27 21:08:34,409 INFO eastmoney fqt=0 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:34,556 INFO eastmoney fqt=1 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:34,711 INFO eastmoney fqt=2 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:34,996 INFO dividends parsed: 19, splits parsed: 1
+2026-11-27 21:08:35,021 INFO adjust on 2006-05-19: dividend=0.0240 prev_close=1.105 factor -> 1.02220167
+2026-11-27 21:08:35,021 INFO adjust on 2006-11-16: dividend=0.0370 prev_close=1.333 factor -> 1.05138489
+2026-11-27 21:08:35,021 INFO adjust on 2008-11-19: dividend=0.0600 prev_close=1.495 factor -> 1.09534524
+2026-11-27 21:08:35,021 INFO adjust on 2010-11-16: dividend=0.0260 prev_close=2.141 factor -> 1.10881047
+2026-11-27 21:08:35,022 INFO adjust on 2012-05-16: dividend=0.0110 prev_close=1.811 factor -> 1.11558654
+2026-11-27 21:08:35,022 INFO adjust on 2012-11-13: dividend=0.0370 prev_close=1.636 factor -> 1.14140061
+2026-11-27 21:08:35,022 INFO adjust on 2013-11-15: dividend=0.0530 prev_close=1.622 factor -> 1.17995653
+2026-11-27 21:08:35,022 INFO adjust on 2014-11-17: dividend=0.0430 prev_close=1.774 factor -> 1.20926798
+2026-11-27 21:08:35,022 INFO adjust on 2016-11-29: dividend=0.0530 prev_close=2.460 factor -> 1.23589499
+2026-11-27 21:08:35,022 INFO adjust on 2017-11-28: dividend=0.0540 prev_close=2.966 factor -> 1.25881337
+2026-11-27 21:08:35,022 INFO adjust on 2018-12-03: dividend=0.0490 prev_close=2.474 factor -> 1.28424919
+2026-11-27 21:08:35,022 INFO adjust on 2019-12-02: dividend=0.0470 prev_close=2.938 factor -> 1.30512767
+2026-11-27 21:08:35,022 INFO adjust on 2020-11-30: dividend=0.0510 prev_close=3.557 factor -> 1.32411270
+2026-11-27 21:08:35,022 INFO adjust on 2021-11-29: dividend=0.0410 prev_close=3.223 factor -> 1.34117387
+2026-11-27 21:08:35,022 INFO adjust on 2022-12-01: dividend=0.0370 prev_close=2.645 factor -> 1.36020126
+2026-11-27 21:08:35,022 INFO adjust on 2023-11-27: dividend=0.0390 prev_close=2.467 factor -> 1.38204963
+2026-11-27 21:08:35,023 INFO adjust on 2024-12-02: dividend=0.0550 prev_close=2.732 factor -> 1.41044437
+2026-11-27 21:08:35,023 INFO adjust on 2025-12-17: dividend=0.0800 prev_close=3.103 factor -> 1.44777006
+2026-11-27 21:08:35,024 INFO factor em-vs-calc: median=0.06843 p99=0.13431 max=0.14219  (em_hfq is rounded to 0.001)
+2026-11-27 21:08:35,024 INFO final factor: calc=1.447770  em_implied=1.269075
+2026-11-27 21:08:35,060 INFO wrote /Volumes/Extend1T/DSH/ETFOption/raw/etf_510050_daily.csv (5290 rows)
+2026-11-27 21:08:35,060 INFO wrote dividend json: 19 dividends, 1 splits
+2026-11-27 21:08:58,374 INFO eastmoney fqt=0 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:58,537 INFO eastmoney fqt=1 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:58,650 INFO eastmoney fqt=2 上证50ETF华夏: 5290 bars
+2026-11-27 21:08:58,924 INFO dividends parsed: 19, splits parsed: 1
+2026-11-27 21:08:58,960 INFO adjust on 2006-05-19: dividend=0.0240 prev_close=1.105 factor -> 1.02220167
+2026-11-27 21:08:58,960 INFO adjust on 2006-11-16: dividend=0.0370 prev_close=1.333 factor -> 1.05138489
+2026-11-27 21:08:58,961 INFO adjust on 2008-11-19: dividend=0.0600 prev_close=1.495 factor -> 1.09534524
+2026-11-27 21:08:58,961 INFO adjust on 2010-11-16: dividend=0.0260 prev_close=2.141 factor -> 1.10881047
+2026-11-27 21:08:58,961 INFO adjust on 2012-05-16: dividend=0.0110 prev_close=1.811 factor -> 1.11558654
+2026-11-27 21:08:58,961 INFO adjust on 2012-11-13: dividend=0.0370 prev_close=1.636 factor -> 1.14140061
+2026-11-27 21:08:58,961 INFO adjust on 2013-11-15: dividend=0.0530 prev_close=1.622 factor -> 1.17995653
+2026-11-27 21:08:58,961 INFO adjust on 2014-11-17: dividend=0.0430 prev_close=1.774 factor -> 1.20926798
+2026-11-27 21:08:58,962 INFO adjust on 2016-11-29: dividend=0.0530 prev_close=2.460 factor -> 1.23589499
+2026-11-27 21:08:58,962 INFO adjust on 2017-11-28: dividend=0.0540 prev_close=2.966 factor -> 1.25881337
+2026-11-27 21:08:58,962 INFO adjust on 2018-12-03: dividend=0.0490 prev_close=2.474 factor -> 1.28424919
+2026-11-27 21:08:58,962 INFO adjust on 2019-12-02: dividend=0.0470 prev_close=2.938 factor -> 1.30512767
+2026-11-27 21:08:58,962 INFO adjust on 2020-11-30: dividend=0.0510 prev_close=3.557 factor -> 1.32411270
+2026-11-27 21:08:58,962 INFO adjust on 2021-11-29: dividend=0.0410 prev_close=3.223 factor -> 1.34117387
+2026-11-27 21:08:58,962 INFO adjust on 2022-12-01: dividend=0.0370 prev_close=2.645 factor -> 1.36020126
+2026-11-27 21:08:58,963 INFO adjust on 2023-11-27: dividend=0.0390 prev_close=2.467 factor -> 1.38204963
+2026-11-27 21:08:58,963 INFO adjust on 2024-12-02: dividend=0.0550 prev_close=2.732 factor -> 1.41044437
+2026-11-27 21:08:58,963 INFO adjust on 2025-12-17: dividend=0.0800 prev_close=3.103 factor -> 1.44777006
+2026-11-27 21:08:58,965 INFO factor em-vs-calc: median=0.06843 p99=0.13431 max=0.14219  (em_hfq is rounded to 0.001)
+2026-11-27 21:08:58,965 INFO final factor: calc=1.447770  em_implied=1.269075
+2026-11-27 21:08:58,990 INFO total cash dividend in history: 0.7970 /share
+2026-11-27 21:08:59,023 INFO wrote /Volumes/Extend1T/DSH/ETFOption/raw/etf_510050_daily.csv (5290 rows)
+2026-11-27 21:08:59,024 INFO wrote dividend json: 19 dividends, 1 splits
+2026-11-27 21:09:10,775 INFO trading days to scan: 2867 (2015-02-09 .. 2026-11-27)
+2026-11-27 21:09:10,775 INFO already done: 0, todo: 2867
+2026-11-27 21:09:12,621 INFO progress 200/2867 (7.0%)
+2026-11-27 21:09:13,728 INFO progress 400/2867 (14.0%)
+2026-11-27 21:09:14,822 INFO progress 600/2867 (20.9%)
+2026-11-27 21:09:15,912 INFO progress 800/2867 (27.9%)
+2026-11-27 21:09:17,046 INFO progress 1000/2867 (34.9%)
+2026-11-27 21:09:18,656 INFO progress 1200/2867 (41.9%)
+2026-11-27 21:09:20,341 INFO progress 1400/2867 (48.8%)
+2026-11-27 21:09:21,763 INFO progress 1600/2867 (55.8%)
+2026-11-27 21:09:23,200 INFO progress 1800/2867 (62.8%)
+2026-11-27 21:09:24,850 INFO progress 2000/2867 (69.8%)
+2026-11-27 21:09:26,854 INFO progress 2200/2867 (76.7%)
+2026-11-27 21:09:28,979 INFO progress 2400/2867 (83.7%)
+2026-11-27 21:09:31,032 INFO progress 2600/2867 (90.7%)
+2026-11-27 21:09:33,381 INFO progress 2800/2867 (97.7%)
+2026-11-27 21:09:34,310 INFO scan done, errors=0
+2026-11-27 21:09:34,705 INFO contracts: 5098
+2026-11-27 21:09:34,705 INFO by side: Counter({'C': 2549, 'P': 2549})
+2026-11-27 21:09:34,706 INFO adjusted contracts: 1048
+2026-11-27 21:09:34,706 INFO first_seen range: 2015-02-09 .. 2026-11-26
+2026-11-27 21:09:34,706 INFO month coverage: 2015-03 .. 2027-06
+2026-11-27 21:09:34,706 INFO contracts without parsed strike: 0 []
+2026-11-27 21:09:34,706 INFO trading days with zero 510050 contracts: 0 []
+2026-11-27 21:09:50,468 INFO contracts=5098 done=0 todo=5098
+2026-11-27 21:09:53,646 INFO progress 500/5098 (9.8%)
+2026-11-27 21:09:56,582 INFO progress 1000/5098 (19.6%)
+2026-11-27 21:10:00,205 INFO progress 1500/5098 (29.4%)
+2026-11-27 21:10:03,428 INFO progress 2000/5098 (39.2%)
+2026-11-27 21:10:06,155 INFO progress 2500/5098 (49.0%)
+2026-11-27 21:10:08,890 INFO progress 3000/5098 (58.8%)
+2026-11-27 21:10:11,592 INFO progress 3500/5098 (68.7%)
+2026-11-27 21:10:14,574 INFO progress 4000/5098 (78.5%)
+2026-11-27 21:10:17,280 INFO progress 4500/5098 (88.3%)
+2026-11-27 21:10:21,162 INFO progress 5000/5098 (98.1%)
+2026-11-27 21:10:21,760 INFO fetch done, errors=0
+2026-11-27 21:10:22,218 INFO contracts with data=5098, empty=0, total bars=364977
+2026-11-27 21:10:26,617 INFO wrote /Volumes/Extend1T/DSH/ETFOption/raw/option_bars.csv.gz, invalid bars flagged=456
+2026-11-27 21:10:52,068 INFO contracts=5098 done=5098 todo=0
+2026-11-27 21:10:52,068 INFO fetch done, errors=0
+2026-11-27 21:10:52,253 INFO contracts with data=5098, empty=0, total bars=364977
+2026-11-27 21:10:56,998 INFO wrote /Volumes/Extend1T/DSH/ETFOption/raw/option_bars.csv.gz, close<=0/bad bars kept with NULL close=136, off-calendar bars dropped=320
+2026-11-27 21:11:00,645 INFO etf_daily: 5290 rows
+2026-11-27 21:11:00,645 INFO etf_dividend: 20 rows
+2026-11-27 21:11:01,062 INFO option_contract: 5098 rows
+2026-11-27 21:11:01,972 INFO option_daily: 364657 rows
+2026-11-27 21:11:25,332 INFO etf_daily: 5290 rows
+2026-11-27 21:11:25,333 INFO etf_dividend: 20 rows
+2026-11-27 21:11:29,780 INFO etf_daily: 5290 rows
+2026-11-27 21:11:29,780 INFO etf_dividend: 20 rows
+2026-11-27 21:11:35,402 INFO etf_daily: 5290 rows
+2026-11-27 21:11:35,402 INFO etf_dividend: 20 rows
+2026-11-27 21:11:35,833 INFO option_contract: 5098 rows
+2026-11-27 21:11:36,757 INFO option_daily: 364657 rows
+2026-11-27 21:12:45,175 INFO trading days to scan: 2867 (2015-02-09 .. 2026-11-27)
+2026-11-27 21:12:45,445 INFO already done: 2867, todo: 0
+2026-11-27 21:12:45,446 INFO scan done, errors=0
+2026-11-27 21:12:45,823 INFO contracts: 5098
+2026-11-27 21:12:45,823 INFO by side: Counter({'C': 2549, 'P': 2549})
+2026-11-27 21:12:45,823 INFO adjusted contracts: 1048
+2026-11-27 21:12:45,823 INFO contracts with adjust_date: 1048
+2026-11-27 21:12:45,824 INFO contracts without parsed strike: 0 []
+2026-11-27 21:12:45,824 INFO trading days with zero 510050 contracts: 0
+2026-11-27 21:12:51,665 INFO trading days to scan: 2867 (2015-02-09 .. 2026-11-27)
+2026-11-27 21:12:51,964 INFO already done: 2867, todo: 0
+2026-11-27 21:12:51,964 INFO scan done, errors=0
+2026-11-27 21:12:52,369 INFO contracts: 5098
+2026-11-27 21:12:52,370 INFO by side: Counter({'C': 2549, 'P': 2549})
+2026-11-27 21:12:52,370 INFO adjusted contracts: 1048
+2026-11-27 21:12:52,370 INFO contracts with adjust_date: 1048
+2026-11-27 21:12:52,370 INFO contracts without parsed strike: 0 []
+2026-11-27 21:12:52,371 INFO trading days with zero 510050 contracts: 0
+2026-11-27 21:12:52,371 INFO expiry month coverage: 2015-03 .. 2027-06
+2026-11-27 21:13:01,417 INFO contracts=5098 done=5098 todo=0
+2026-11-27 21:13:01,417 INFO fetch done, errors=0
+2026-11-27 21:13:01,727 INFO contracts with data=5098, empty=0, total bars=364977
+2026-11-27 21:13:08,996 INFO wrote /Volumes/Extend1T/DSH/ETFOption/raw/option_bars.csv.gz; flags={'close_missing': 136, 'ok': 361490, 'high_below_close': 1043, 'low_above_close': 397}
+2026-11-27 21:13:08,996 INFO dropped bars: off-calendar=320, outside listing window=1591
+2026-11-27 21:14:15,498 INFO etf_daily: 5290 rows
+2026-11-27 21:14:15,499 INFO etf_dividend: 20 rows
+2026-11-27 21:14:15,958 INFO option_contract: 5098 rows
+2026-11-27 21:14:16,929 INFO option_daily: 363066 rows
