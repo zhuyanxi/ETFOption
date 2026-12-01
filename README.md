@@ -259,6 +259,7 @@ PB≥60% 的 31 个月改成「买 510050 + 卖 ATM 认购」：期末 639 万 v
 | 周期内 open−low 分布 | [open_low_dist.html](output/open_low_dist.html) |
 | 周期内 close−low 分布（与策略盈亏相关 −0.73） | [close_low_dist.html](output/close_low_dist.html) |
 | 空仓期（69 段、占 63% 时间）的 OHLC 与分布 | [idle_period.html](output/idle_period.html) |
+| 每轮「盈利价差额」= 开仓价差 − 平仓价差（含 ECharts 折线图与分布） | [profit_gap.html](output/profit_gap.html) |
 
 **要点**：持仓期平均涨 1.39%、61% 上涨；长空仓期平均 **−0.136 元、仅 40% 上涨**——估值闸门系统性地避开了弱势月份（2015 年 −37%、2021 年 −14% 的下跌全程空仓）。
 
