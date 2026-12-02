@@ -1,0 +1,37 @@
+{
+ "sina_bars": 5222,
+ "sina_range": [
+  "2005-06-08",
+  "2026-12-01"
+ ],
+ "tencent_bars": 5101,
+ "tencent_range": [
+  "2005-12-01",
+  "2026-12-01"
+ ],
+ "common_dates": 5101,
+ "n_dates_only_in_sina": 121,
+ "n_dates_only_in_tencent": 0,
+ "dates_only_in_sina_sample": [
+  "2005-06-08",
+  "2005-06-09",
+  "2005-06-10",
+  "2005-06-13",
+  "2005-06-14",
+  "2005-06-15",
+  "2005-06-16",
+  "2005-06-17",
+  "2005-06-20",
+  "2005-06-21"
+ ],
+ "close_rel_diff_p50": 2.710028814481798e-07,
+ "close_rel_diff_p99": 2.1937762566079358e-06,
+ "close_rel_diff_max": 0.00525902541334336,
+ "volume_ratio_p50": 1.0000000019917683,
+ "volume_ratio_max": 100.00045129996577,
+ "volume_patched_days": [
+  "2008-11-13",
+  "2008-11-27"
+ ],
+ "note": "volume(sina)=股; tencent volume_hand=手, 比值应≈1 (即 sina_volume = tencent_volume_hand*100); 新浪若干交易日成交量为0, 已用腾讯数据补全; 2011-12-13/14/15 两源收盘价存在 0.1%~0.5% 差异, 以新浪为准"
+}

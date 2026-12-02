@@ -1,0 +1,541 @@
+2026-12-01 21:24:09 constituents page 10/96 rows=100
+2026-12-01 21:24:16 constituents page 20/96 rows=200
+2026-12-01 21:24:26 constituents page 30/96 rows=300
+2026-12-01 21:24:37 constituents page 40/96 rows=400
+2026-12-01 21:24:47 constituents page 50/96 rows=500
+2026-12-01 21:24:56 constituents page 60/96 rows=600
+2026-12-01 21:25:07 constituents page 70/96 rows=700
+2026-12-01 21:25:20 constituents page 80/96 rows=800
+2026-12-01 21:25:29 constituents page 90/96 rows=900
+2026-12-01 21:25:35 constituents saved: 956 stocks, as_of=2026-12-01 -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_constituents.csv
+2026-12-01 21:26:00 financials: total=956 done=0 todo=956
+2026-12-01 21:26:00 stocks kline: total=956 done=0 todo=956
+2026-12-01 21:26:01 sina index kline: 5222 bars 2005-06-08 ~ 2026-12-01
+2026-12-01 21:26:06 tencent index kline: 5101 bars 2005-12-01 ~ 2026-12-01
+2026-12-01 21:26:07 index cross-check: {'sina_bars': 5222, 'sina_range': ['2005-06-08', '2026-12-01'], 'tencent_bars': 5101, 'tencent_range': ['2005-12-01', '2026-12-01'], 'common_dates': 5101, 'dates_only_in_sina': ['2005-06-08', '2005-06-09', '2005-06-10', '2005-06-13', '2005-06-14', '2005-06-15', '2005-06-16', '2005-06-17', '2005-06-20', '2005-06-21'], 'dates_only_in_tencent': [], 'close_rel_diff_p50': 2.710028814481798e-07, 'close_rel_diff_p99': 2.1937762566079358e-06, 'close_rel_diff_max': 0.00525902541334336, 'volume_ratio_p50': 1.0000000019917683, 'volume_ratio_max': 100.00045129996577, 'note': 'volume(sina)=股; tencent volume_hand=手, 比值应≈1 (即 sina_volume = tencent_volume_hand*100)'}
+2026-12-01 21:26:10 financials progress 25/956 (3%) elapsed=10s eta=386s
+2026-12-01 21:26:19 financials progress 50/956 (5%) elapsed=19s eta=347s
+2026-12-01 21:26:24 stocks kline: total=956 done=0 todo=956
+2026-12-01 21:26:25 FAIL 002005 德豪润达: Extra data: line 2 column 1 (char 383)
+2026-12-01 21:26:25 FAIL 002004 华邦健康: Extra data: line 2 column 1 (char 1070)
+2026-12-01 21:26:25 FAIL 002007 华兰生物: Extra data: line 2 column 1 (char 1301)
+2026-12-01 21:26:25 FAIL 002001 新和成: Extra data: line 2 column 1 (char 1433)
+2026-12-01 21:26:25 FAIL 002003 伟星股份: Extra data: line 2 column 1 (char 1339)
+2026-12-01 21:26:25 FAIL 002006 精工科技: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:26 FAIL 002009 天奇股份: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:26 FAIL 002008 大族激光: Extra data: line 2 column 1 (char 1163)
+2026-12-01 21:26:26 FAIL 002014 永新股份: Extra data: line 2 column 1 (char 1334)
+2026-12-01 21:26:26 FAIL 002010 传化智联: Extra data: line 2 column 1 (char 1237)
+2026-12-01 21:26:26 FAIL 002012 凯恩股份: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:26 FAIL 002011 盾安环境: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:26 FAIL 002015 协鑫能科: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:27 FAIL 002020 京新药业: Extra data: line 2 column 1 (char 928)
+2026-12-01 21:26:27 FAIL 002016 世荣兆业: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:27 FAIL 002017 东信和平: Extra data: line 2 column 1 (char 1147)
+2026-12-01 21:26:27 FAIL 002021 中捷资源: Extra data: line 2 column 1 (char 518)
+2026-12-01 21:26:27 FAIL 002025 航天电器: Extra data: line 2 column 1 (char 1057)
+2026-12-01 21:26:27 FAIL 002022 科华生物: Extra data: line 2 column 1 (char 1026)
+2026-12-01 21:26:27 financials progress 75/956 (8%) elapsed=27s eta=322s
+2026-12-01 21:26:27 FAIL 002024 ST易购: Extra data: line 2 column 1 (char 936)
+2026-12-01 21:26:27 FAIL 002026 山东威达: Extra data: line 2 column 1 (char 1237)
+2026-12-01 21:26:27 FAIL 002023 海特高新: Extra data: line 2 column 1 (char 792)
+2026-12-01 21:26:28 FAIL 002019 亿帆医药: Extra data: line 2 column 1 (char 977)
+2026-12-01 21:26:28 FAIL 002028 思源电气: Extra data: line 2 column 1 (char 1165)
+2026-12-01 21:26:28 FAIL 002027 分众传媒: Extra data: line 2 column 1 (char 1028)
+2026-12-01 21:26:28 FAIL 002029 七匹狼: Extra data: line 2 column 1 (char 1061)
+2026-12-01 21:26:28 FAIL 002030 达安基因: Extra data: line 2 column 1 (char 1067)
+2026-12-01 21:26:28 FAIL 002031 巨轮智能: Extra data: line 2 column 1 (char 928)
+2026-12-01 21:26:28 FAIL 002032 苏泊尔: Extra data: line 2 column 1 (char 1285)
+2026-12-01 21:26:28 FAIL 002033 丽江股份: Extra data: line 2 column 1 (char 1102)
+2026-12-01 21:26:29 FAIL 002034 旺能环境: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:29 FAIL 002035 华帝股份: Extra data: line 2 column 1 (char 1158)
+2026-12-01 21:26:29 FAIL 002037 保利联合: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:29 FAIL 002038 双鹭药业: Extra data: line 2 column 1 (char 1159)
+2026-12-01 21:26:29 FAIL 002036 联创电子: Extra data: line 2 column 1 (char 1057)
+2026-12-01 21:26:29 FAIL 002039 黔源电力: Extra data: line 2 column 1 (char 1237)
+2026-12-01 21:26:29 FAIL 002041 登海种业: Extra data: line 2 column 1 (char 840)
+2026-12-01 21:26:29 FAIL 002040 南京港: Extra data: line 2 column 1 (char 1147)
+2026-12-01 21:26:29 FAIL 002042 华孚时尚: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:29 FAIL 002044 美年健康: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:30 FAIL 002045 国光电器: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:30 FAIL 002043 兔宝宝: Extra data: line 2 column 1 (char 1192)
+2026-12-01 21:26:30 FAIL 002050 三花智控: Extra data: line 2 column 1 (char 1431)
+2026-12-01 21:26:30 FAIL 002048 宁波华翔: Extra data: line 2 column 1 (char 1192)
+2026-12-01 21:26:30 FAIL 002046 国机精工: Extra data: line 2 column 1 (char 1147)
+2026-12-01 21:26:30 FAIL 002047 宝鹰股份: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:30 FAIL 002049 紫光国微: Extra data: line 2 column 1 (char 1102)
+2026-12-01 21:26:31 FAIL 002051 中工国际: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:31 FAIL 002052 同洲电子: Extra data: line 2 column 1 (char 291)
+2026-12-01 21:26:31 FAIL 002054 德美化工: Extra data: line 2 column 1 (char 1102)
+2026-12-01 21:26:31 FAIL 002053 云南能投: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:31 FAIL 002055 ST得润: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:31 FAIL 002056 横店东磁: Extra data: line 2 column 1 (char 1059)
+2026-12-01 21:26:31 FAIL 002060 广东建工: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:31 FAIL 002061 浙江交科: Extra data: line 2 column 1 (char 697)
+2026-12-01 21:26:31 FAIL 002059 云南旅游: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:31 FAIL 002058 紫竹高科: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:31 FAIL 002057 中钢天源: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:32 FAIL 002062 宏润建设: Extra data: line 2 column 1 (char 972)
+2026-12-01 21:26:32 FAIL 002066 瑞泰科技: Extra data: line 2 column 1 (char 562)
+2026-12-01 21:26:32 FAIL 002063 远光软件: Extra data: line 2 column 1 (char 1019)
+2026-12-01 21:26:32 FAIL 002065 东华软件: Extra data: line 2 column 1 (char 1025)
+2026-12-01 21:26:32 FAIL 002067 景兴纸业: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:32 FAIL 002072 凯瑞德: Extra data: line 2 column 1 (char 156)
+2026-12-01 21:26:33 FAIL 002069 獐子岛: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:26:33 FAIL 002073 软控股份: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:33 FAIL 002068 黑猫股份: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:33 FAIL 002074 国轩高科: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:33 FAIL 002064 华峰化学: Extra data: line 2 column 1 (char 1025)
+2026-12-01 21:26:33 FAIL 002075 沙钢股份: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:33 FAIL 002078 太阳纸业: Extra data: line 2 column 1 (char 1102)
+2026-12-01 21:26:33 FAIL 002076 星光股份: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:33 FAIL 002081 金螳螂: Extra data: line 2 column 1 (char 980)
+2026-12-01 21:26:33 FAIL 002079 苏州固锝: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:33 FAIL 002080 中材科技: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:33 FAIL 002077 大港股份: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:26:34 FAIL 002082 ST万邦: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:34 FAIL 002083 孚日股份: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:34 FAIL 002084 海鸥住工: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:34 FAIL 002090 金智科技: Extra data: line 2 column 1 (char 1147)
+2026-12-01 21:26:34 FAIL 002085 万丰奥威: Extra data: line 2 column 1 (char 1057)
+2026-12-01 21:26:34 FAIL 002088 鲁阳节能: Extra data: line 2 column 1 (char 1102)
+2026-12-01 21:26:34 FAIL 002086 东方海洋: Extra data: line 2 column 1 (char 291)
+2026-12-01 21:26:34 FAIL 002091 江苏国泰: Extra data: line 2 column 1 (char 1192)
+2026-12-01 21:26:35 FAIL 002093 国脉科技: Extra data: line 2 column 1 (char 983)
+2026-12-01 21:26:35 FAIL 002092 中泰化学: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:35 FAIL 002095 生意宝: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:35 FAIL 002094 青岛金王: Extra data: line 2 column 1 (char 381)
+2026-12-01 21:26:35 FAIL 002096 易普力: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:35 FAIL 002099 海翔药业: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:35 FAIL 002098 浔兴股份: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:35 FAIL 002101 广东鸿图: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:35 FAIL 002097 山河智能: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:36 FAIL 002100 天康生物: Extra data: line 2 column 1 (char 932)
+2026-12-01 21:26:36 FAIL 002103 广博股份: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:36 FAIL 002102 ST能特: Extra data: line 2 column 1 (char 381)
+2026-12-01 21:26:36 FAIL 002105 信隆健康: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:36 FAIL 002106 莱宝高科: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:36 FAIL 002104 恒宝股份: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:36 FAIL 002107 沃华医药: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:36 FAIL 002108 沧州明珠: Extra data: line 2 column 1 (char 1022)
+2026-12-01 21:26:37 FAIL 002109 ST兴化: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:37 FAIL 002110 三钢闽光: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:37 FAIL 002111 威海广泰: Extra data: line 2 column 1 (char 1147)
+2026-12-01 21:26:37 FAIL 002112 三变科技: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:37 financials progress 100/956 (10%) elapsed=37s eta=317s
+2026-12-01 21:26:37 FAIL 002114 罗平锌电: Extra data: line 2 column 1 (char 156)
+2026-12-01 21:26:37 FAIL 002115 三维通信: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:37 FAIL 002116 中国海诚: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:37 FAIL 002117 东港股份: Extra data: line 2 column 1 (char 1057)
+2026-12-01 21:26:37 FAIL 002120 韵达股份: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:37 FAIL 002119 康强电子: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:38 FAIL 002121 科陆电子: Extra data: line 2 column 1 (char 655)
+2026-12-01 21:26:38 FAIL 002122 汇洲智能: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:38 FAIL 002124 天邦食品: Extra data: line 2 column 1 (char 654)
+2026-12-01 21:26:38 FAIL 002125 湘潭电化: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:38 FAIL 002127 南极电商: Extra data: line 2 column 1 (char 703)
+2026-12-01 21:26:38 FAIL 002126 银轮股份: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:39 FAIL 002129 TCL中环: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:39 FAIL 002130 沃尔核材: Extra data: line 2 column 1 (char 980)
+2026-12-01 21:26:39 FAIL 002123 梦网科技: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:26:39 FAIL 002128 电投能源: Extra data: line 2 column 1 (char 1102)
+2026-12-01 21:26:39 FAIL 002132 恒星科技: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:39 FAIL 002134 天津普林: Extra data: line 2 column 1 (char 156)
+2026-12-01 21:26:39 FAIL 002135 东南网架: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:40 FAIL 002136 安纳达: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:40 FAIL 002131 利欧股份: Extra data: line 2 column 1 (char 888)
+2026-12-01 21:26:40 FAIL 002137 实益达: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:26:40 FAIL 002133 广宇集团: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:40 FAIL 002139 拓邦股份: Extra data: line 2 column 1 (char 1022)
+2026-12-01 21:26:40 FAIL 002138 顺络电子: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:40 FAIL 002140 东华科技: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:40 FAIL 002141 贤丰控股: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:26:41 FAIL 002142 宁波银行: Extra data: line 2 column 1 (char 1102)
+2026-12-01 21:26:41 FAIL 002144 宏达高科: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:41 FAIL 002145 钛能化学: Extra data: line 2 column 1 (char 607)
+2026-12-01 21:26:41 FAIL 002146 荣盛发展: Extra data: line 2 column 1 (char 746)
+2026-12-01 21:26:41 FAIL 002149 西部材料: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:41 FAIL 002148 北纬科技: Extra data: line 2 column 1 (char 840)
+2026-12-01 21:26:41 FAIL 002151 北斗星通: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:41 FAIL 002150 正泰电源: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:41 FAIL 002153 石基信息: Extra data: line 2 column 1 (char 978)
+2026-12-01 21:26:41 FAIL 002154 报喜鸟: Extra data: line 2 column 1 (char 1117)
+2026-12-01 21:26:42 FAIL 002152 广电运通: Extra data: line 2 column 1 (char 1070)
+2026-12-01 21:26:42 FAIL 002155 湖南黄金: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:42 FAIL 002158 汉钟精机: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:42 FAIL 002156 通富微电: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:42 FAIL 002161 远望谷: Extra data: line 2 column 1 (char 706)
+2026-12-01 21:26:42 FAIL 002160 常铝股份: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:26:42 FAIL 002162 悦心健康: Extra data: line 2 column 1 (char 381)
+2026-12-01 21:26:42 FAIL 002157 正邦科技: Extra data: line 2 column 1 (char 793)
+2026-12-01 21:26:42 FAIL 002159 三特索道: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:26:42 FAIL 002163 海南发展: Extra data: line 2 column 1 (char 336)
+2026-12-01 21:26:43 FAIL 002164 宁波东力: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:26:43 FAIL 002165 红宝丽: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:43 FAIL 002166 莱茵生物: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:43 FAIL 002169 智光电气: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:43 FAIL 002167 东方锆业: Extra data: line 2 column 1 (char 336)
+2026-12-01 21:26:43 FAIL 002168 ST惠程: Extra data: line 2 column 1 (char 384)
+2026-12-01 21:26:43 FAIL 002173 创新医疗: Extra data: line 2 column 1 (char 291)
+2026-12-01 21:26:43 FAIL 002171 楚江新材: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:43 FAIL 002172 澳洋健康: Extra data: line 2 column 1 (char 201)
+2026-12-01 21:26:43 FAIL 002170 芭田股份: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:44 FAIL 002175 *ST东智: Extra data: line 2 column 1 (char 381)
+2026-12-01 21:26:44 FAIL 002174 游族网络: Extra data: line 2 column 1 (char 562)
+2026-12-01 21:26:44 FAIL 002178 延华智能: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:26:44 FAIL 002181 粤传媒: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:44 FAIL 002177 御银股份: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:44 FAIL 002180 奔图科技: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:44 FAIL 002176 江特电机: Extra data: line 2 column 1 (char 655)
+2026-12-01 21:26:44 FAIL 002179 中航光电: Extra data: line 2 column 1 (char 972)
+2026-12-01 21:26:45 FAIL 002183 怡亚通: Extra data: line 2 column 1 (char 887)
+2026-12-01 21:26:45 FAIL 002182 宝武镁业: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:45 FAIL 002184 海得控制: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:45 FAIL 002185 华天科技: Extra data: line 2 column 1 (char 975)
+2026-12-01 21:26:45 financials progress 125/956 (13%) elapsed=45s eta=300s
+2026-12-01 21:26:45 FAIL 002186 全聚德: Extra data: line 2 column 1 (char 697)
+2026-12-01 21:26:45 FAIL 002187 广百股份: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:45 FAIL 002188 中天服务: Extra data: line 2 column 1 (char 246)
+2026-12-01 21:26:45 FAIL 002190 成飞集成: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:45 FAIL 002189 中光学: Extra data: line 2 column 1 (char 697)
+2026-12-01 21:26:45 FAIL 002191 劲嘉股份: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:46 FAIL 002192 融捷股份: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:26:46 FAIL 002193 ST如意: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:46 FAIL 002194 武汉凡谷: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:46 FAIL 002196 方正电机: Extra data: line 2 column 1 (char 607)
+2026-12-01 21:26:46 FAIL 002195 岩山科技: Extra data: line 2 column 1 (char 886)
+2026-12-01 21:26:46 FAIL 002197 证通电子: Extra data: line 2 column 1 (char 607)
+2026-12-01 21:26:46 FAIL 002200 交投生态: Extra data: line 2 column 1 (char 201)
+2026-12-01 21:26:47 FAIL 002198 ST嘉应: Extra data: line 2 column 1 (char 381)
+2026-12-01 21:26:47 FAIL 002203 海亮股份: Extra data: line 2 column 1 (char 1147)
+2026-12-01 21:26:47 FAIL 002199 东晶电子: Extra data: line 2 column 1 (char 336)
+2026-12-01 21:26:47 FAIL 002201 九鼎新材: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:47 FAIL 002204 大连重工: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:47 FAIL 002202 金风科技: Extra data: line 2 column 1 (char 1057)
+2026-12-01 21:26:47 FAIL 002207 *ST准油: Extra data: line 2 column 1 (char 381)
+2026-12-01 21:26:47 FAIL 002206 海利得: Extra data: line 2 column 1 (char 975)
+2026-12-01 21:26:47 FAIL 002205 国统股份: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:47 FAIL 002208 合肥城建: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:47 FAIL 002209 达意隆: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:48 FAIL 002210 飞马国际: Extra data: line 2 column 1 (char 609)
+2026-12-01 21:26:48 FAIL 002214 大立科技: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:48 FAIL 002216 三全食品: Extra data: line 2 column 1 (char 925)
+2026-12-01 21:26:48 FAIL 002213 大为股份: Extra data: line 2 column 1 (char 607)
+2026-12-01 21:26:48 FAIL 002211 ST宏达: Extra data: line 2 column 1 (char 291)
+2026-12-01 21:26:48 FAIL 002212 天融信: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:48 FAIL 002217 ST合力泰: Extra data: line 2 column 1 (char 607)
+2026-12-01 21:26:48 FAIL 002215 诺普信: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:49 FAIL 002218 拓日新能: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:49 FAIL 002222 福晶科技: Extra data: line 2 column 1 (char 1057)
+2026-12-01 21:26:49 FAIL 002219 新里程: Extra data: line 2 column 1 (char 428)
+2026-12-01 21:26:49 FAIL 002223 鱼跃医疗: Extra data: line 2 column 1 (char 1149)
+2026-12-01 21:26:49 FAIL 002221 东华能源: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:49 FAIL 002224 三力士: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:49 FAIL 002225 濮耐股份: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:49 FAIL 002228 合兴包装: Extra data: line 2 column 1 (char 973)
+2026-12-01 21:26:49 FAIL 002229 鸿博股份: Extra data: line 2 column 1 (char 562)
+2026-12-01 21:26:50 FAIL 002227 *ST特迅: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:50 FAIL 002234 民和股份: Extra data: line 2 column 1 (char 291)
+2026-12-01 21:26:50 FAIL 002226 江南化工: Extra data: line 2 column 1 (char 884)
+2026-12-01 21:26:50 FAIL 002230 科大讯飞: Extra data: line 2 column 1 (char 931)
+2026-12-01 21:26:50 FAIL 002232 启明信息: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:50 FAIL 002233 塔牌集团: Extra data: line 2 column 1 (char 1102)
+2026-12-01 21:26:50 FAIL 002235 安妮股份: Extra data: line 2 column 1 (char 336)
+2026-12-01 21:26:50 FAIL 002236 大华股份: Extra data: line 2 column 1 (char 1120)
+2026-12-01 21:26:51 FAIL 002240 盛新锂能: Extra data: line 2 column 1 (char 336)
+2026-12-01 21:26:51 FAIL 002239 奥特佳: Extra data: line 2 column 1 (char 697)
+2026-12-01 21:26:51 FAIL 002238 天威视讯: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:51 FAIL 002241 歌尔股份: Extra data: line 2 column 1 (char 1120)
+2026-12-01 21:26:51 FAIL 002243 力合科创: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:51 FAIL 002237 恒邦股份: Extra data: line 2 column 1 (char 562)
+2026-12-01 21:26:52 FAIL 002246 北化股份: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:52 FAIL 002244 滨江集团: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:52 FAIL 002245 蔚蓝锂芯: Extra data: line 2 column 1 (char 934)
+2026-12-01 21:26:52 FAIL 002242 九阳股份: Extra data: line 2 column 1 (char 1057)
+2026-12-01 21:26:52 FAIL 002248 华东数控: Extra data: line 2 column 1 (char 291)
+2026-12-01 21:26:52 FAIL 002251 步步高: Extra data: line 2 column 1 (char 742)
+2026-12-01 21:26:52 FAIL 002247 聚力文化: Extra data: line 2 column 1 (char 562)
+2026-12-01 21:26:52 FAIL 002249 大洋电机: Extra data: line 2 column 1 (char 1164)
+2026-12-01 21:26:52 FAIL 002250 联化科技: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:53 FAIL 002253 川大智胜: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:53 FAIL 002252 上海莱士: Extra data: line 2 column 1 (char 1161)
+2026-12-01 21:26:53 FAIL 002255 海陆重工: Extra data: line 2 column 1 (char 607)
+2026-12-01 21:26:53 FAIL 002254 泰和新材: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:53 FAIL 002258 利尔化学: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:53 financials progress 150/956 (16%) elapsed=54s eta=289s
+2026-12-01 21:26:54 FAIL 002261 拓维信息: Extra data: line 2 column 1 (char 611)
+2026-12-01 21:26:54 FAIL 002259 升达林业: Extra data: line 2 column 1 (char 381)
+2026-12-01 21:26:54 FAIL 002256 兆新股份: Extra data: line 2 column 1 (char 520)
+2026-12-01 21:26:54 FAIL 002262 恩华药业: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:54 FAIL 002264 新华都: Extra data: line 2 column 1 (char 562)
+2026-12-01 21:26:54 FAIL 002263 大东南: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:26:54 FAIL 002267 陕天然气: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:54 FAIL 002265 建设工业: Extra data: line 2 column 1 (char 291)
+2026-12-01 21:26:55 FAIL 002266 浙富控股: Extra data: line 2 column 1 (char 934)
+2026-12-01 21:26:55 FAIL 002270 华明装备: Extra data: line 2 column 1 (char 1282)
+2026-12-01 21:26:55 FAIL 002269 美邦服饰: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:26:55 FAIL 002268 电科网安: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:55 FAIL 002271 东方雨虹: Extra data: line 2 column 1 (char 1026)
+2026-12-01 21:26:55 FAIL 002272 川润股份: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:26:55 FAIL 002275 桂林三金: Extra data: line 2 column 1 (char 1147)
+2026-12-01 21:26:55 FAIL 002274 华昌化工: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:55 FAIL 002277 友阿股份: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:26:56 FAIL 002273 水晶光电: Extra data: line 2 column 1 (char 1024)
+2026-12-01 21:26:56 FAIL 002276 万马股份: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:56 FAIL 002279 久其软件: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:56 FAIL 002278 神开股份: Extra data: line 2 column 1 (char 697)
+2026-12-01 21:26:56 FAIL 002281 光迅科技: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:56 FAIL 002283 天润工业: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:26:56 FAIL 002282 博深股份: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:56 FAIL 002284 亚太股份: Extra data: line 2 column 1 (char 697)
+2026-12-01 21:26:57 FAIL 002285 世联行: Extra data: line 2 column 1 (char 659)
+2026-12-01 21:26:57 FAIL 002286 保龄宝: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:57 FAIL 002287 奇正藏药: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:26:57 FAIL 002289 宇顺电子: Extra data: line 2 column 1 (char 246)
+2026-12-01 21:26:57 FAIL 002290 禾盛新材: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:57 FAIL 002291 遥望科技: Extra data: line 2 column 1 (char 291)
+2026-12-01 21:26:57 FAIL 002294 信立泰: Extra data: line 2 column 1 (char 842)
+2026-12-01 21:26:57 FAIL 002293 罗莱生活: Extra data: line 2 column 1 (char 1059)
+2026-12-01 21:26:57 FAIL 002292 奥飞娱乐: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:26:57 FAIL 002295 精艺股份: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:58 FAIL 002296 辉煌科技: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:26:58 FAIL 002299 圣农发展: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:58 FAIL 002297 博云新材: Extra data: line 2 column 1 (char 201)
+2026-12-01 21:26:58 FAIL 002300 太阳电缆: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:26:58 FAIL 002298 中电鑫龙: Extra data: line 2 column 1 (char 607)
+2026-12-01 21:26:58 FAIL 002301 齐心集团: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:58 FAIL 002302 西部建设: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:26:59 FAIL 002303 美盈森: Extra data: line 2 column 1 (char 1019)
+2026-12-01 21:26:59 FAIL 002304 洋河股份: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:26:59 FAIL 002305 *ST南置: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:59 FAIL 002310 东方新能: Extra data: line 2 column 1 (char 569)
+2026-12-01 21:26:59 FAIL 002309 中利集团: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:26:59 FAIL 002306 ST云网: Extra data: line 2 column 1 (char 246)
+2026-12-01 21:27:00 FAIL 002307 北新路桥: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:27:00 FAIL 002311 海大集团: Extra data: line 2 column 1 (char 1057)
+2026-12-01 21:27:00 FAIL 002312 川发龙蟒: Extra data: line 2 column 1 (char 704)
+2026-12-01 21:27:00 FAIL 002313 日海智能: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:27:00 FAIL 002315 焦点科技: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:27:00 FAIL 002316 亚联发展: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:27:00 FAIL 002317 众生药业: Extra data: line 2 column 1 (char 932)
+2026-12-01 21:27:00 FAIL 002314 南山控股: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:27:00 FAIL 002319 乐通股份: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:27:01 FAIL 002318 久立特材: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:27:01 FAIL 002320 海峡股份: Extra data: line 2 column 1 (char 883)
+2026-12-01 21:27:01 FAIL 002321 华英农业: Extra data: line 2 column 1 (char 291)
+2026-12-01 21:27:01 FAIL 002322 理工能科: Extra data: line 2 column 1 (char 1102)
+2026-12-01 21:27:01 FAIL 002324 普利特: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:27:01 FAIL 002323 *ST雅博: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:27:01 FAIL 002327 富安娜: Extra data: line 2 column 1 (char 884)
+2026-12-01 21:27:01 FAIL 002326 永太科技: Extra data: line 2 column 1 (char 562)
+2026-12-01 21:27:02 FAIL 002329 皇氏集团: Extra data: line 2 column 1 (char 562)
+2026-12-01 21:27:02 FAIL 002328 新朋股份: Extra data: line 2 column 1 (char 1057)
+2026-12-01 21:27:02 FAIL 002330 得利斯: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:27:02 FAIL 002331 皖通科技: Extra data: line 2 column 1 (char 607)
+2026-12-01 21:27:02 FAIL 002334 英威腾: Extra data: line 2 column 1 (char 751)
+2026-12-01 21:27:02 FAIL 002333 罗普斯金: Extra data: line 2 column 1 (char 652)
+2026-12-01 21:27:02 FAIL 002332 仙琚制药: Extra data: line 2 column 1 (char 967)
+2026-12-01 21:27:02 financials progress 175/956 (18%) elapsed=63s eta=279s
+2026-12-01 21:27:03 FAIL 002335 科华数据: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:27:03 FAIL 002338 奥普光电: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:27:03 FAIL 002342 巨力索具: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:27:03 FAIL 002340 格林美: Extra data: line 2 column 1 (char 934)
+2026-12-01 21:27:03 FAIL 002339 积成电子: Extra data: line 2 column 1 (char 787)
+2026-12-01 21:27:03 FAIL 002343 慈文传媒: Extra data: line 2 column 1 (char 426)
+2026-12-01 21:27:03 FAIL 002344 海宁皮城: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:27:03 FAIL 002337 赛象科技: Extra data: line 2 column 1 (char 607)
+2026-12-01 21:27:04 FAIL 002347 泰尔股份: Extra data: line 2 column 1 (char 517)
+2026-12-01 21:27:04 FAIL 002346 柘中股份: Extra data: line 2 column 1 (char 877)
+2026-12-01 21:27:04 FAIL 002345 潮宏基: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:27:04 FAIL 002348 高乐股份: Extra data: line 2 column 1 (char 472)
+2026-12-01 21:27:04 FAIL 002349 精华制药: Extra data: line 2 column 1 (char 832)
+2026-12-01 21:27:04 FAIL 002351 漫步者: Extra data: line 2 column 1 (char 922)
+2026-12-01 21:27:04 FAIL 002352 顺丰控股: Extra data: line 2 column 1 (char 1237)
+2026-12-01 21:27:04 FAIL 002353 杰瑞股份: Extra data: line 2 column 1 (char 1012)
+2026-12-01 21:27:11 financials progress 200/956 (21%) elapsed=71s eta=269s
+2026-12-01 21:27:16 stocks kline: total=956 done=0 todo=956
+2026-12-01 21:27:19 financials progress 225/956 (24%) elapsed=79s eta=256s
+2026-12-01 21:27:19 stocks kline progress 25/956 (3%) elapsed=3s eta=125s
+2026-12-01 21:27:21 stocks kline progress 50/956 (5%) elapsed=6s eta=101s
+2026-12-01 21:27:24 stocks kline progress 75/956 (8%) elapsed=8s eta=91s
+2026-12-01 21:27:26 stocks kline progress 100/956 (10%) elapsed=10s eta=87s
+2026-12-01 21:27:27 financials progress 250/956 (26%) elapsed=87s eta=246s
+2026-12-01 21:27:29 stocks kline progress 125/956 (13%) elapsed=13s eta=88s
+2026-12-01 21:27:31 stocks kline progress 150/956 (16%) elapsed=15s eta=83s
+2026-12-01 21:27:34 stocks kline progress 175/956 (18%) elapsed=18s eta=80s
+2026-12-01 21:27:35 financials progress 275/956 (29%) elapsed=95s eta=236s
+2026-12-01 21:27:36 stocks kline progress 200/956 (21%) elapsed=20s eta=75s
+2026-12-01 21:27:38 stocks kline progress 225/956 (24%) elapsed=22s eta=72s
+2026-12-01 21:27:40 stocks kline progress 250/956 (26%) elapsed=24s eta=69s
+2026-12-01 21:27:42 stocks kline progress 275/956 (29%) elapsed=27s eta=66s
+2026-12-01 21:27:43 financials progress 300/956 (31%) elapsed=103s eta=226s
+2026-12-01 21:27:45 stocks kline progress 300/956 (31%) elapsed=29s eta=63s
+2026-12-01 21:27:47 stocks kline progress 325/956 (34%) elapsed=32s eta=61s
+2026-12-01 21:27:51 financials progress 325/956 (34%) elapsed=111s eta=216s
+2026-12-01 21:27:51 stocks kline progress 350/956 (37%) elapsed=35s eta=61s
+2026-12-01 21:27:56 stocks kline progress 375/956 (39%) elapsed=40s eta=62s
+2026-12-01 21:27:59 financials progress 350/956 (37%) elapsed=119s eta=207s
+2026-12-01 21:28:01 stocks kline progress 400/956 (42%) elapsed=45s eta=63s
+2026-12-01 21:28:05 stocks kline progress 425/956 (44%) elapsed=49s eta=61s
+2026-12-01 21:28:08 financials progress 375/956 (39%) elapsed=128s eta=198s
+2026-12-01 21:28:08 stocks kline progress 450/956 (47%) elapsed=52s eta=59s
+2026-12-01 21:28:13 stocks kline progress 475/956 (50%) elapsed=57s eta=58s
+2026-12-01 21:28:17 financials progress 400/956 (42%) elapsed=137s eta=190s
+2026-12-01 21:28:22 stocks kline progress 500/956 (52%) elapsed=66s eta=60s
+2026-12-01 21:28:25 financials progress 425/956 (44%) elapsed=145s eta=181s
+2026-12-01 21:28:26 stocks kline progress 525/956 (55%) elapsed=70s eta=58s
+2026-12-01 21:28:30 stocks kline progress 550/956 (58%) elapsed=75s eta=55s
+2026-12-01 21:28:33 financials progress 450/956 (47%) elapsed=153s eta=172s
+2026-12-01 21:28:35 stocks kline progress 575/956 (60%) elapsed=79s eta=52s
+2026-12-01 21:28:39 stocks kline progress 600/956 (63%) elapsed=83s eta=49s
+2026-12-01 21:28:41 financials progress 475/956 (50%) elapsed=162s eta=164s
+2026-12-01 21:28:43 stocks kline progress 625/956 (65%) elapsed=87s eta=46s
+2026-12-01 21:28:47 stocks kline progress 650/956 (68%) elapsed=91s eta=43s
+2026-12-01 21:28:49 financials progress 500/956 (52%) elapsed=169s eta=154s
+2026-12-01 21:28:51 stocks kline progress 675/956 (71%) elapsed=95s eta=40s
+2026-12-01 21:28:55 stocks kline progress 700/956 (73%) elapsed=99s eta=36s
+2026-12-01 21:28:57 financials progress 525/956 (55%) elapsed=177s eta=146s
+2026-12-01 21:28:58 stocks kline progress 725/956 (76%) elapsed=102s eta=33s
+2026-12-01 21:29:01 stocks kline progress 750/956 (78%) elapsed=106s eta=29s
+2026-12-01 21:29:05 financials progress 550/956 (58%) elapsed=185s eta=137s
+2026-12-01 21:29:05 stocks kline progress 775/956 (81%) elapsed=109s eta=26s
+2026-12-01 21:29:09 stocks kline progress 800/956 (84%) elapsed=113s eta=22s
+2026-12-01 21:29:12 stocks kline progress 825/956 (86%) elapsed=117s eta=19s
+2026-12-01 21:29:13 financials progress 575/956 (60%) elapsed=194s eta=128s
+2026-12-01 21:29:17 stocks kline progress 850/956 (89%) elapsed=121s eta=15s
+2026-12-01 21:29:20 stocks kline progress 875/956 (92%) elapsed=124s eta=12s
+2026-12-01 21:29:21 financials progress 600/956 (63%) elapsed=201s eta=119s
+2026-12-01 21:30:18 stocks kline progress 900/956 (94%) elapsed=182s eta=11s
+2026-12-01 21:30:21 stocks kline progress 925/956 (97%) elapsed=185s eta=6s
+2026-12-01 21:30:23 financials progress 625/956 (65%) elapsed=264s eta=140s
+2026-12-01 21:30:24 stocks kline progress 950/956 (99%) elapsed=188s eta=1s
+2026-12-01 21:30:25 stocks kline progress 956/956 (100%) elapsed=189s eta=0s
+2026-12-01 21:30:25 stocks kline finished: ok=956 fail=0 in 189s
+2026-12-01 21:30:31 financials progress 650/956 (68%) elapsed=272s eta=128s
+2026-12-01 21:30:40 financials progress 675/956 (71%) elapsed=280s eta=117s
+2026-12-01 21:30:48 financials progress 700/956 (73%) elapsed=288s eta=105s
+2026-12-01 21:30:55 financials progress 725/956 (76%) elapsed=295s eta=94s
+2026-12-01 21:31:02 financials progress 750/956 (78%) elapsed=302s eta=83s
+2026-12-01 21:31:09 financials progress 775/956 (81%) elapsed=309s eta=72s
+2026-12-01 21:31:16 financials progress 800/956 (84%) elapsed=317s eta=62s
+2026-12-01 21:31:23 financials progress 825/956 (86%) elapsed=324s eta=51s
+2026-12-01 21:31:30 financials progress 850/956 (89%) elapsed=331s eta=41s
+2026-12-01 21:31:37 financials progress 875/956 (92%) elapsed=337s eta=31s
+2026-12-01 21:31:44 financials progress 900/956 (94%) elapsed=344s eta=21s
+2026-12-01 21:31:51 financials progress 925/956 (97%) elapsed=351s eta=12s
+2026-12-01 21:31:58 financials progress 950/956 (99%) elapsed=359s eta=2s
+2026-12-01 21:32:01 financials progress 956/956 (100%) elapsed=361s eta=0s
+2026-12-01 21:32:01 financials finished: ok=956 fail=0 in 361s
+2026-12-01 21:32:14 index parquet: 5222 rows -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_kline.parquet (292.5 KB)
+2026-12-01 21:32:22 stocks parquet: 3354275 rows, 956 stocks -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_stocks_kline.parquet (129.3 MB)
+2026-12-01 21:32:22 index+stocks built in 8s
+2026-12-01 21:32:31 financials balance: cols=287 (dropped all-null=0)
+2026-12-01 21:33:01 index parquet: 5222 rows -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_kline.parquet (292.5 KB)
+2026-12-01 21:33:10 stocks parquet: 3354275 rows, 956 stocks -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_stocks_kline.parquet (129.3 MB)
+2026-12-01 21:33:10 index+stocks built in 9s
+2026-12-01 21:33:19 financials balance: cols=289 (dropped all-null=0)
+2026-12-01 21:33:30 financials balance -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_balance_sheet.parquet rows=61668 cols=289 size=45.9 MB
+2026-12-01 21:33:38 financials income: cols=192 (dropped all-null=0)
+2026-12-01 21:33:48 financials income -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_income_statement.parquet rows=64841 cols=192 size=33.1 MB
+2026-12-01 21:33:57 financials cashflow: cols=248 (dropped all-null=0)
+2026-12-01 21:34:07 financials cashflow -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_cashflow_statement.parquet rows=63506 cols=248 size=40.9 MB
+2026-12-01 21:34:16 financials indicators: cols=39 (dropped all-null=0)
+2026-12-01 21:34:45 index parquet: 5222 rows -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_kline.parquet (292.5 KB)
+2026-12-01 21:34:53 stocks parquet: 3354275 rows, 956 stocks -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_stocks_kline.parquet (129.3 MB)
+2026-12-01 21:34:53 index+stocks built in 9s
+2026-12-01 21:35:03 financials balance: cols=289 (dropped all-null=0)
+2026-12-01 21:35:14 financials balance -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_balance_sheet.parquet rows=61668 cols=289 size=45.9 MB
+2026-12-01 21:35:22 financials income: cols=192 (dropped all-null=0)
+2026-12-01 21:35:32 financials income -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_income_statement.parquet rows=64841 cols=192 size=33.1 MB
+2026-12-01 21:35:41 financials cashflow: cols=248 (dropped all-null=0)
+2026-12-01 21:35:52 financials cashflow -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_cashflow_statement.parquet rows=63506 cols=248 size=40.9 MB
+2026-12-01 21:36:00 financials indicators: cols=39 (dropped all-null=0)
+2026-12-01 21:36:08 financials indicators -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_key_indicators.parquet rows=64841 cols=39 size=6.0 MB
+2026-12-01 21:36:08 build done: {"index": {"rows": 5222, "start": "2005-06-08", "end": "2026-12-01"}, "stocks": {"rows": 3354275, "stocks": 956, "bytes": 129276025, "empty_stocks": [], "bars_p50": 3754}, "financials": {"balance": {"rows": 61668, "cols": 289, "stocks": 940, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_balance_sheet.parquet"}, "income": {"rows": 64841, "cols": 192, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_income_statement.parquet"}, "cashflow": {"rows": 63506, "cols": 248, "stocks": 940, "start": "2000-12-31", "end": "2026-09-30", "periods": 100, "file": "399101_cashflow_statement.parquet"}, "indicators": {"rows": 64841, "cols": 39, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_key_indicators.parquet"}}}
+2026-12-01 21:37:35 sector financials: 16 stocks need sector template: ['002142', '002500', '002670', '002673', '002736', '002797', '002807', '002839', '002926', '002936', '002939', '002945', '002948', '002958', '002961', '002966']
+2026-12-01 21:37:38 sector 002142 银行: {'balance': 81, 'income': 84, 'cashflow': 76} rows=81 ok=True
+2026-12-01 21:37:39 sector 002500 证券: {'balance': 81, 'income': 83, 'cashflow': 74} rows=81 ok=True
+2026-12-01 21:37:41 sector 002670 证券: {'balance': 43, 'income': 46, 'cashflow': 46} rows=43 ok=True
+2026-12-01 21:37:43 sector 002673 证券: {'balance': 79, 'income': 81, 'cashflow': 70} rows=79 ok=True
+2026-12-01 21:37:44 sector 002736 证券: {'balance': 75, 'income': 77, 'cashflow': 55} rows=75 ok=True
+2026-12-01 21:37:45 sector 002797 证券: {'balance': 71, 'income': 73, 'cashflow': 54} rows=71 ok=True
+2026-12-01 21:37:47 sector 002807 银行: {'balance': 55, 'income': 57, 'cashflow': 51} rows=55 ok=True
+2026-12-01 21:37:48 sector 002839 银行: {'balance': 51, 'income': 53, 'cashflow': 48} rows=51 ok=True
+2026-12-01 21:37:50 sector 002926 证券: {'balance': 66, 'income': 70, 'cashflow': 48} rows=66 ok=True
+2026-12-01 21:37:51 sector 002936 银行: {'balance': 55, 'income': 59, 'cashflow': 52} rows=55 ok=True
+2026-12-01 21:37:52 sector 002939 证券: {'balance': 66, 'income': 68, 'cashflow': 46} rows=66 ok=True
+2026-12-01 21:37:53 sector 002945 证券: {'balance': 61, 'income': 64, 'cashflow': 47} rows=61 ok=True
+2026-12-01 21:38:33 sector 002948 银行: {'balance': 54, 'income': 55, 'cashflow': 51} rows=54 ok=True
+2026-12-01 21:38:34 sector 002958 银行: {'balance': 43, 'income': 46, 'cashflow': 44} rows=43 ok=True
+2026-12-01 21:38:35 sector 002961 证券: {'balance': 38, 'income': 40, 'cashflow': 40} rows=38 ok=True
+2026-12-01 21:38:36 sector 002966 银行: {'balance': 46, 'income': 50, 'cashflow': 45} rows=46 ok=True
+2026-12-01 21:38:36 sector financials saved: /Volumes/Extend1T/DSH/ETFOption/399101/_raw/financials_sector.jsonl.gz
+2026-12-01 21:38:47 index parquet: 5222 rows -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_kline.parquet (292.5 KB)
+2026-12-01 21:38:55 stocks parquet: 3354275 rows, 956 stocks -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_stocks_kline.parquet (129.3 MB)
+2026-12-01 21:38:55 index+stocks built in 9s
+2026-12-01 21:39:04 financials balance: cols=357
+2026-12-01 21:39:16 financials balance -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_balance_sheet.parquet rows=62633 cols=357 stocks=956 size=46.5 MB
+2026-12-01 21:39:26 financials income: cols=233
+2026-12-01 21:39:37 financials income -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_income_statement.parquet rows=64821 cols=233 stocks=956 size=33.1 MB
+2026-12-01 21:39:47 financials cashflow: cols=385
+2026-12-01 21:39:59 financials cashflow -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_cashflow_statement.parquet rows=64353 cols=385 stocks=956 size=41.6 MB
+2026-12-01 21:40:08 financials indicators: cols=39
+2026-12-01 21:40:17 financials indicators -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_key_indicators.parquet rows=64841 cols=39 stocks=956 size=6.0 MB
+2026-12-01 21:40:17 build done: {"index": {"rows": 5222, "start": "2005-06-08", "end": "2026-12-01"}, "stocks": {"rows": 3354275, "stocks": 956, "bytes": 129276025, "empty_stocks": [], "bars_p50": 3754}, "financials": {"balance": {"rows": 62633, "cols": 357, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_balance_sheet.parquet"}, "income": {"rows": 64821, "cols": 233, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_income_statement.parquet"}, "cashflow": {"rows": 64353, "cols": 385, "stocks": 956, "start": "2000-12-31", "end": "2026-09-30", "periods": 100, "file": "399101_cashflow_statement.parquet"}, "indicators": {"rows": 64841, "cols": 39, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_key_indicators.parquet"}}}
+2026-12-01 21:40:54 QC report written: /Volumes/Extend1T/DSH/ETFOption/399101/QC_REPORT.md
+2026-12-01 21:41:26 index parquet: 5222 rows -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_kline.parquet (292.5 KB)
+2026-12-01 21:41:35 stocks parquet: 3354275 rows, 956 stocks -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_stocks_kline.parquet (263.1 MB)
+2026-12-01 21:41:35 index+stocks built in 9s
+2026-12-01 21:41:45 financials balance: cols=357
+2026-12-01 21:41:57 financials balance -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_balance_sheet.parquet rows=62633 cols=357 stocks=956 size=46.5 MB
+2026-12-01 21:42:06 financials income: cols=233
+2026-12-01 21:42:17 financials income -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_income_statement.parquet rows=64821 cols=233 stocks=956 size=33.1 MB
+2026-12-01 21:42:27 financials cashflow: cols=385
+2026-12-01 21:42:39 financials cashflow -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_cashflow_statement.parquet rows=64353 cols=385 stocks=956 size=41.6 MB
+2026-12-01 21:42:48 financials indicators: cols=39
+2026-12-01 21:42:56 financials indicators -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_key_indicators.parquet rows=64841 cols=39 stocks=956 size=6.0 MB
+2026-12-01 21:42:56 build done: {"index": {"rows": 5222, "start": "2005-06-08", "end": "2026-12-01"}, "stocks": {"rows": 3354275, "stocks": 956, "bytes": 263080064, "empty_stocks": [], "bars_p50": 3754}, "financials": {"balance": {"rows": 62633, "cols": 357, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_balance_sheet.parquet"}, "income": {"rows": 64821, "cols": 233, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_income_statement.parquet"}, "cashflow": {"rows": 64353, "cols": 385, "stocks": 956, "start": "2000-12-31", "end": "2026-09-30", "periods": 100, "file": "399101_cashflow_statement.parquet"}, "indicators": {"rows": 64841, "cols": 39, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_key_indicators.parquet"}}}
+2026-12-01 21:43:55 QC report written: /Volumes/Extend1T/DSH/ETFOption/399101/QC_REPORT.md
+2026-12-01 21:44:40 sina index kline: 5222 bars 2005-06-08 ~ 2026-12-01
+2026-12-01 21:44:45 tencent index kline: 5101 bars 2005-12-01 ~ 2026-12-01
+2026-12-01 21:44:45 patched zero-volume days from tencent: ['2008-11-13', '2008-11-27']
+2026-12-01 21:44:45 index cross-check: {'sina_bars': 5222, 'sina_range': ['2005-06-08', '2026-12-01'], 'tencent_bars': 5101, 'tencent_range': ['2005-12-01', '2026-12-01'], 'common_dates': 5101, 'dates_only_in_sina': ['2005-06-08', '2005-06-09', '2005-06-10', '2005-06-13', '2005-06-14', '2005-06-15', '2005-06-16', '2005-06-17', '2005-06-20', '2005-06-21'], 'dates_only_in_tencent': [], 'close_rel_diff_p50': 2.710028814481798e-07, 'close_rel_diff_p99': 2.1937762566079358e-06, 'close_rel_diff_max': 0.00525902541334336, 'volume_ratio_p50': 1.0000000019917683, 'volume_ratio_max': 100.00045129996577, 'volume_patched_days': ['2008-11-13', '2008-11-27'], 'note': 'volume(sina)=股; tencent volume_hand=手, 比值应≈1 (即 sina_volume = tencent_volume_hand*100); 新浪若干交易日成交量为0, 已用腾讯数据补全; 2011-12-13/14/15 两源收盘价存在 0.1%~0.5% 差异, 以新浪为准'}
+2026-12-01 21:44:45 index parquet: 5222 rows -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_kline.parquet (292.4 KB)
+2026-12-01 21:44:45 index+stocks built in 0s
+2026-12-01 21:44:45 build done: {"index": {"rows": 5222, "start": "2005-06-08", "end": "2026-12-01"}}
+2026-12-01 21:44:57 QC report written: /Volumes/Extend1T/DSH/ETFOption/399101/QC_REPORT.md
+2026-12-01 21:45:04 sina index kline: 5222 bars 2005-06-08 ~ 2026-12-01
+2026-12-01 21:45:09 tencent index kline: 5101 bars 2005-12-01 ~ 2026-12-01
+2026-12-01 21:45:09 patched zero-volume days from tencent: ['2008-11-13', '2008-11-27']
+2026-12-01 21:45:10 index cross-check: {'sina_bars': 5222, 'sina_range': ['2005-06-08', '2026-12-01'], 'tencent_bars': 5101, 'tencent_range': ['2005-12-01', '2026-12-01'], 'common_dates': 5101, 'n_dates_only_in_sina': 121, 'n_dates_only_in_tencent': 0, 'dates_only_in_sina_sample': ['2005-06-08', '2005-06-09', '2005-06-10', '2005-06-13', '2005-06-14', '2005-06-15', '2005-06-16', '2005-06-17', '2005-06-20', '2005-06-21'], 'close_rel_diff_p50': 2.710028814481798e-07, 'close_rel_diff_p99': 2.1937762566079358e-06, 'close_rel_diff_max': 0.00525902541334336, 'volume_ratio_p50': 1.0000000019917683, 'volume_ratio_max': 100.00045129996577, 'volume_patched_days': ['2008-11-13', '2008-11-27'], 'note': 'volume(sina)=股; tencent volume_hand=手, 比值应≈1 (即 sina_volume = tencent_volume_hand*100); 新浪若干交易日成交量为0, 已用腾讯数据补全; 2011-12-13/14/15 两源收盘价存在 0.1%~0.5% 差异, 以新浪为准'}
+2026-12-01 21:45:10 index parquet: 5222 rows -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_kline.parquet (292.4 KB)
+2026-12-01 21:45:10 index+stocks built in 0s
+2026-12-01 21:45:10 build done: {"index": {"rows": 5222, "start": "2005-06-08", "end": "2026-12-01"}}
+2026-12-01 21:45:19 QC report written: /Volumes/Extend1T/DSH/ETFOption/399101/QC_REPORT.md
+2026-12-02 20:42:32 source: 3354275 rows, 20 cols
+2026-12-02 20:42:32 years: [2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+2026-12-02 20:42:32 2004: rows=3864 stocks=35 2004-06-25 ~ 2004-12-31 (0.3 MB)
+2026-12-02 20:42:32 2005: rows=9018 stocks=47 2005-01-04 ~ 2005-12-30 (0.7 MB)
+2026-12-02 20:42:32 2006: rows=13699 stocks=95 2006-01-04 ~ 2006-12-29 (1.1 MB)
+2026-12-02 20:42:32 2007: rows=32342 stocks=191 2007-01-04 ~ 2007-12-28 (2.8 MB)
+2026-12-02 20:42:32 2008: rows=56240 stocks=259 2008-01-02 ~ 2008-12-31 (5.0 MB)
+2026-12-02 20:42:32 2009: rows=64421 stocks=309 2009-01-05 ~ 2009-12-31 (5.8 MB)
+2026-12-02 20:42:32 2010: rows=96272 stocks=495 2010-01-04 ~ 2010-12-31 (8.6 MB)
+2026-12-02 20:42:32 2011: rows=132106 stocks=605 2011-01-04 ~ 2011-12-30 (11.8 MB)
+2026-12-02 20:42:32 2012: rows=151869 stocks=656 2012-01-04 ~ 2012-12-31 (12.9 MB)
+2026-12-02 20:42:32 2013: rows=151435 stocks=656 2013-01-04 ~ 2013-12-31 (13.0 MB)
+2026-12-02 20:42:33 2014: rows=152549 stocks=684 2014-01-02 ~ 2014-12-31 (13.6 MB)
+2026-12-02 20:42:33 2015: rows=142467 stocks=721 2015-01-05 ~ 2015-12-31 (13.8 MB)
+2026-12-02 20:42:33 2016: rows=163899 stocks=767 2016-01-04 ~ 2016-12-30 (14.5 MB)
+2026-12-02 20:42:33 2017: rows=184012 stocks=846 2017-01-03 ~ 2017-12-29 (15.5 MB)
+2026-12-02 20:42:33 2018: rows=197924 stocks=866 2018-01-02 ~ 2018-12-28 (16.2 MB)
+2026-12-02 20:42:33 2019: rows=213723 stocks=892 2019-01-02 ~ 2019-12-31 (16.7 MB)
+2026-12-02 20:42:33 2020: rows=221406 stocks=946 2020-01-02 ~ 2020-12-31 (17.5 MB)
+2026-12-02 20:42:33 2021: rows=231775 stocks=956 2021-01-04 ~ 2021-12-31 (18.0 MB)
+2026-12-02 20:42:34 2022: rows=231066 stocks=956 2022-01-04 ~ 2022-12-30 (18.1 MB)
+2026-12-02 20:42:34 2023: rows=231116 stocks=956 2023-01-03 ~ 2023-12-29 (17.4 MB)
+2026-12-02 20:42:34 2024: rows=231106 stocks=956 2024-01-02 ~ 2024-12-31 (17.8 MB)
+2026-12-02 20:42:34 2025: rows=231934 stocks=956 2025-01-02 ~ 2025-12-31 (17.5 MB)
+2026-12-02 20:42:34 2026: rows=210032 stocks=956 2026-01-05 ~ 2026-12-01 (15.0 MB)
+2026-12-02 20:42:34 row check passed: 3354275 = 3354275
+2026-12-02 20:42:34 manifest -> /Volumes/Extend1T/DSH/ETFOption/399101/stocks_kline_by_year/manifest.csv

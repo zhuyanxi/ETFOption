@@ -1,0 +1,12 @@
+2026-12-01 21:41:26 index parquet: 5222 rows -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_kline.parquet (292.5 KB)
+2026-12-01 21:41:35 stocks parquet: 3354275 rows, 956 stocks -> /Volumes/Extend1T/DSH/ETFOption/399101/399101_stocks_kline.parquet (263.1 MB)
+2026-12-01 21:41:35 index+stocks built in 9s
+2026-12-01 21:41:45 financials balance: cols=357
+2026-12-01 21:41:57 financials balance -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_balance_sheet.parquet rows=62633 cols=357 stocks=956 size=46.5 MB
+2026-12-01 21:42:06 financials income: cols=233
+2026-12-01 21:42:17 financials income -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_income_statement.parquet rows=64821 cols=233 stocks=956 size=33.1 MB
+2026-12-01 21:42:27 financials cashflow: cols=385
+2026-12-01 21:42:39 financials cashflow -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_cashflow_statement.parquet rows=64353 cols=385 stocks=956 size=41.6 MB
+2026-12-01 21:42:48 financials indicators: cols=39
+2026-12-01 21:42:56 financials indicators -> /Volumes/Extend1T/DSH/ETFOption/399101/financials/399101_key_indicators.parquet rows=64841 cols=39 stocks=956 size=6.0 MB
+2026-12-01 21:42:56 build done: {"index": {"rows": 5222, "start": "2005-06-08", "end": "2026-12-01"}, "stocks": {"rows": 3354275, "stocks": 956, "bytes": 263080064, "empty_stocks": [], "bars_p50": 3754}, "financials": {"balance": {"rows": 62633, "cols": 357, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_balance_sheet.parquet"}, "income": {"rows": 64821, "cols": 233, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_income_statement.parquet"}, "cashflow": {"rows": 64353, "cols": 385, "stocks": 956, "start": "2000-12-31", "end": "2026-09-30", "periods": 100, "file": "399101_cashflow_statement.parquet"}, "indicators": {"rows": 64841, "cols": 39, "stocks": 956, "start": "1999-12-31", "end": "2026-09-30", "periods": 103, "file": "399101_key_indicators.parquet"}}}

@@ -1,0 +1,34 @@
+{
+ "399101_balance_sheet.parquet": {
+  "rows": 62633,
+  "stocks": 956,
+  "cols": 357,
+  "start": "1999-12-31",
+  "end": "2026-09-30",
+  "periods": 103
+ },
+ "399101_cashflow_statement.parquet": {
+  "rows": 64353,
+  "stocks": 956,
+  "cols": 385,
+  "start": "2000-12-31",
+  "end": "2026-09-30",
+  "periods": 100
+ },
+ "399101_income_statement.parquet": {
+  "rows": 64821,
+  "stocks": 956,
+  "cols": 233,
+  "start": "1999-12-31",
+  "end": "2026-09-30",
+  "periods": 103
+ },
+ "399101_key_indicators.parquet": {
+  "rows": 64841,
+  "stocks": 956,
+  "cols": 39,
+  "start": "1999-12-31",
+  "end": "2026-09-30",
+  "periods": 103
+ }
+}

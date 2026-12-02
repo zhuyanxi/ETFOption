@@ -1,0 +1,5 @@
+{
+ "stocks": 16,
+ "note": "银行=B* 证券=S* 行业专属报表模板",
+ "source": "东财 datacenter RPT_F10_FINANCE_[BS]*"
+}

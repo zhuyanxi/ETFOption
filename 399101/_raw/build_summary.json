@@ -1,0 +1,52 @@
+{
+ "index": {
+  "rows": 5222,
+  "start": "2005-06-08",
+  "end": "2026-12-01"
+ },
+ "stocks": {
+  "rows": 3354275,
+  "stocks": 956,
+  "bytes": 263080064,
+  "empty_stocks": [],
+  "bars_p50": 3754
+ },
+ "financials": {
+  "balance": {
+   "rows": 62633,
+   "cols": 357,
+   "stocks": 956,
+   "start": "1999-12-31",
+   "end": "2026-09-30",
+   "periods": 103,
+   "file": "399101_balance_sheet.parquet"
+  },
+  "income": {
+   "rows": 64821,
+   "cols": 233,
+   "stocks": 956,
+   "start": "1999-12-31",
+   "end": "2026-09-30",
+   "periods": 103,
+   "file": "399101_income_statement.parquet"
+  },
+  "cashflow": {
+   "rows": 64353,
+   "cols": 385,
+   "stocks": 956,
+   "start": "2000-12-31",
+   "end": "2026-09-30",
+   "periods": 100,
+   "file": "399101_cashflow_statement.parquet"
+  },
+  "indicators": {
+   "rows": 64841,
+   "cols": 39,
+   "stocks": 956,
+   "start": "1999-12-31",
+   "end": "2026-09-30",
+   "periods": 103,
+   "file": "399101_key_indicators.parquet"
+  }
+ }
+}

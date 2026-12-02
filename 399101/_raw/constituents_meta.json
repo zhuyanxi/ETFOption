@@ -1,0 +1,8 @@
+{
+ "index_code": "399101",
+ "index_name": "中小企业综合指数 (中小综指)",
+ "source": "深交所官网 CATALOGID=1747 指数样本股接口",
+ "as_of": "2026-12-01",
+ "count": 956,
+ "csv": "399101_constituents.csv"
+}
