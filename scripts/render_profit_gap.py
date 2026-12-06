@@ -5,7 +5,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "output")
-ECHARTS = "/tmp/echarts.min.js"
+ECHARTS = os.path.join(ROOT, "assets", "echarts.min.js")
 
 TEMPLATE = r"""<!doctype html>
 <html lang="zh-CN">

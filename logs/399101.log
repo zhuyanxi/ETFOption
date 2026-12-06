@@ -539,3 +539,25 @@
 2026-12-02 20:42:34 2026: rows=210032 stocks=956 2026-01-05 ~ 2026-12-01 (15.0 MB)
 2026-12-02 20:42:34 row check passed: 3354275 = 3354275
 2026-12-02 20:42:34 manifest -> /Volumes/Extend1T/DSH/ETFOption/399101/stocks_kline_by_year/manifest.csv
+2026-12-02 21:13:56 float shares: total=956 done=0 todo=956
+2026-12-02 21:13:59 float shares progress 50/956 elapsed=3s
+2026-12-02 21:14:00 float shares progress 100/956 elapsed=4s
+2026-12-02 21:14:02 float shares progress 150/956 elapsed=6s
+2026-12-02 21:14:03 float shares progress 200/956 elapsed=8s
+2026-12-02 21:14:05 float shares progress 250/956 elapsed=9s
+2026-12-02 21:14:07 float shares progress 300/956 elapsed=11s
+2026-12-02 21:14:08 float shares progress 350/956 elapsed=12s
+2026-12-02 21:14:10 float shares progress 400/956 elapsed=14s
+2026-12-02 21:14:12 float shares progress 450/956 elapsed=16s
+2026-12-02 21:14:13 float shares progress 500/956 elapsed=18s
+2026-12-02 21:14:15 float shares progress 550/956 elapsed=19s
+2026-12-02 21:14:17 float shares progress 600/956 elapsed=21s
+2026-12-02 21:14:19 float shares progress 650/956 elapsed=23s
+2026-12-02 21:14:20 float shares progress 700/956 elapsed=24s
+2026-12-02 21:14:22 float shares progress 750/956 elapsed=26s
+2026-12-02 21:14:23 float shares progress 800/956 elapsed=27s
+2026-12-02 21:14:25 float shares progress 850/956 elapsed=29s
+2026-12-02 21:14:27 float shares progress 900/956 elapsed=31s
+2026-12-02 21:14:29 float shares progress 950/956 elapsed=34s
+2026-12-02 21:14:52 float shares finished: ok=956 fail=0 in 56s
+2026-12-02 21:14:52 float shares parquet: 38759 rows, 956 stocks -> /Volumes/Extend1T/DSH/ETFOption/399101/stocks_float_shares.parquet

@@ -12,10 +12,10 @@
 | 文件 | 行数 | 大小 | 说明 |
 |---|---:|---:|---|
 | `399101_kline.parquet` | 5,222 | 293 KB | 指数日K，2005-06-08 ~ 2026-12-01 |
-| `399101_stocks_kline.parquet` | 3,354,275 | 251 MB | 956 只成分股日K，2004-06-25 ~ 2026-12-01 |
+| `stocks_float_shares.parquet` | 38,759 | 296 KB | 历史流通股本（股），用于计算历史流通市值/小市值因子 |
 | `399101_constituents.csv` | 956 | 95 KB | 成分股清单（代码/名称/总股本/流通股本/行业/纳入计算标志） |
 | `399101_trade_calendar.csv` | 5,222 | 61 KB | 交易日历（由指数日K推导） |
-| `stocks_kline_by_year/` | 23 个文件 | 261 MB | 个股日K按自然年拆分：`399101_stocks_kline_{年份}.parquet`（2004~2026），另含 `manifest.csv` |
+| `stocks_kline_by_year/` | 23 个文件 | 261 MB | 个股日K按自然年拆分：`399101_stocks_kline_{年份}.parquet`（2004~2026），另含 `manifest.csv`；全历史=各年文件合并 |
 | `financials/399101_balance_sheet.parquet` | 62,633 | 44.4 MB | 资产负债表全量科目 × 103 个报告期 |
 | `financials/399101_income_statement.parquet` | 64,821 | 31.6 MB | 利润表全量科目 × 103 个报告期 |
 | `financials/399101_cashflow_statement.parquet` | 64,353 | 39.7 MB | 现金流量表全量科目 × 100 个报告期 |
@@ -177,13 +177,15 @@ import pandas as pd
 # 指数日K
 idx = pd.read_parquet("399101_kline.parquet")
 
-# 个股日K（按股票/日期过滤）
-stk = pd.read_parquet("399101_stocks_kline.parquet",
-                      filters=[("stock_code", "in", ["002001", "002415"])])
+# 个股日K（按年文件读取；每年一个 parquet，schema 一致）
+y2020 = pd.read_parquet("stocks_kline_by_year/399101_stocks_kline_2020.parquet")
+stk = y2020[y2020.stock_code.isin(["002001", "002415"])]
 ret = stk.sort_values(["stock_code", "trade_date"]).groupby("stock_code")["close_hfq"].pct_change()
 
-# 按年读取（拆分后的单年文件，schema 与总表一致）
-y2020 = pd.read_parquet("stocks_kline_by_year/399101_stocks_kline_2020.parquet")
+# 全历史合并（pyarrow dataset 直接读整个目录）
+import pyarrow.dataset as ds
+allstk = ds.dataset("stocks_kline_by_year", format="parquet").to_table(
+    columns=["stock_code", "trade_date", "close_hfq"]).to_pandas()
 
 # 某只股票的年报（利润表）
 inc = pd.read_parquet("financials/399101_income_statement.parquet",
@@ -209,7 +211,34 @@ python 399101_step4b_financial_sector.py  # 银行/证券行业专属报表模�
 python 399101_step5_build.py              # 构建 parquet
 python 399101_step6_qc.py                 # QC 报告
 python 399101_step7_split_by_year.py      # 个股日K按年拆分
+python 399101_step8_shares.py             # 历史流通股本（小市值因子用）
 ```
 
 运行环境：`/Users/pingli/.pyenv/versions/3.13.2/bin/python3`（需 akshare、mini-racer、pandas、pyarrow）。
 `_raw/` 为原始落地数据，删除后重新运行 step5 之前需重新抓取。
+
+---
+
+## 8. 增强策略研究（小市值 + 财务因子）
+
+基于本数据集（956 只成分股日K + 历史财报 + 历史流通股本）做了一份中小综指增强策略研究：
+
+- **研究报告**：[../output/399101_enhance_report.html](../output/399101_enhance_report.html)（单文件离线 HTML）
+- **研究脚本**：`../scripts/enh399101_lib.py`（数据/因子）、`enh399101_research.py`（IC/分层）、
+  `enh399101_backtest.py`（回测）、`enh399101_report_data.py`、`render_enh399101.py`
+- **数据抓取补充**：`../scripts/399101_step8_shares.py`（历史流通股本）
+- **中间结果**：`../output/enh399101_research.json`、`enh399101_backtest.json`、
+  `enh399101_payload.json`、`enh399101_nav.csv`、`enh399101_yearly.csv`
+
+核心结论（2009-01 ~ 2026-12，月度调仓，单边成本 0.15%，PIT 财报）：
+
+| 组合 | 年化 | 年化超额(vs 399101) | 最大回撤 | IR |
+|---|---:|---:|---:|---:|
+| 399101 指数 | 8.1% | – | -60.7% | – |
+| 等权全部成分股 | 12.8% | +4.7% | -62.0% | 0.41 |
+| 纯小市值 Top50 | 26.2% | +18.0% | -53.2% | 1.03 |
+| 小市值+价值+质量+成长 Top50（主策略） | 20.9% | +12.7% | -52.1% | 0.84 |
+| 小市值50%+财务因子50% Top50（均衡建议） | 22.9% | +14.8% | -54.2% | 0.91 |
+
+> ⚠️ 重要局限：股票池为 2026-12-01 现存成分股，未包含历史剔除/退市股票，**存在明显幸存者偏差**，小市值因子的真实超额会低于回测；
+> 回测未考虑历史 ST 标记、跌停卖出限制等实盘约束。结论用于因子方向性验证，不代表可实现收益。
