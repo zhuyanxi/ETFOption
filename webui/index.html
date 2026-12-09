@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>510050 期权价差回测系统</title>
+<style>
+  :root{--bg:#f6f6f4;--panel:#fff;--ink:#1c1c1a;--ink-2:#5b5b57;--line:#e2e1dc;
+        --up:#c62828;--down:#2e7d32;--acc:#b45309;--radius:10px}
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#141413;--panel:#1d1d1b;--ink:#f0efea;--ink-2:#a8a79f;--line:#33322e;
+          --up:#ff6b6b;--down:#4ade80;--acc:#f0a868}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:0 20px 72px;background:var(--bg);color:var(--ink);
+       font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+  .wrap{max-width:1200px;margin:0 auto}
+  header{padding:36px 0 4px}
+  h1{font-size:clamp(21px,3vw,30px);margin:0 0 4px}
+  .sub{color:var(--ink-2);margin:0;font-size:13.5px}
+  h2{font-size:17px;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:600}
+  h2 .hint{font-size:12.5px;color:var(--ink-2);font-weight:400;margin-left:8px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:16px}
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px 18px;align-items:end}
+  label{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:5px}
+  input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;
+    background:var(--bg);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+  input:focus{outline:2px solid color-mix(in srgb, var(--acc) 45%, transparent);outline-offset:1px}
+  .actions{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
+  button{padding:10px 22px;border:0;border-radius:8px;background:var(--acc);color:#fff;
+    font:600 14px/1 inherit;cursor:pointer}
+  button:disabled{opacity:0.55;cursor:progress}
+  button.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+  .status{font-size:13px;color:var(--ink-2)}
+  .banner{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);
+    border-radius:var(--radius);padding:14px 18px;margin-top:16px}
+  ul.kpis{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+  ul.kpis li{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .kpi-label{font-size:12.5px;color:var(--ink-2);margin-bottom:4px}
+  .kpi-value{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+  .kpi-note{font-size:12px;color:var(--ink-2);margin-top:3px}
+  figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 6px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{color:var(--ink-2);font-size:12.5px;padding:8px 2px 6px}
+  .table-wrapper{overflow:auto;max-inline-size:100%;container-type:inline-size;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+  .scroll{max-block-size:620px}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+  caption{text-align:left;color:var(--ink-2);font-size:12.5px;padding:10px 14px 0}
+  thead th{position:sticky;top:0;z-index:1;background:var(--panel);text-align:right;font-weight:600;
+    color:var(--ink-2);font-size:12px;white-space:nowrap;padding:9px 10px;border-bottom:1px solid var(--line)}
+  thead th:first-child{text-align:left}
+  tbody td,tbody th{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;
+    font-variant-numeric:tabular-nums;text-align:right}
+  tbody th{text-align:left;font-weight:500;position:sticky;left:0;background:var(--panel)}
+  tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+  tbody tr.tot td,tbody tr.tot th{font-weight:650;background:color-mix(in srgb, var(--acc) 7%, var(--panel))}
+  .pos{color:var(--up)} .neg{color:var(--down)}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+  .note h3{font-size:15px;margin:16px 0 6px}
+  .note h3:first-child{margin-top:0}
+  .note ol,.note ul{margin:6px 0 0;padding-left:20px}
+  .note li{margin:6px 0}
+  .empty{color:var(--ink-2);font-size:13px;padding:6px 2px}
+  @container (width < 620px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    caption{display:block;padding:10px 12px 6px}
+    tbody tr{padding:8px 12px 10px;border-bottom:1px solid var(--line)}
+    tbody td,tbody th{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;
+      white-space:normal;text-align:right;background:none;position:static}
+    tbody td::before,tbody th::before{content:var(--label,"");color:var(--ink-2);font-size:12px}
+  }
+  footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>510050 期权价差回测系统</h1>
+  <p class="sub">认沽牛市价差 · 连续持仓 · 估值闸门 + 权利金过滤 · 30 万本金、2.5 元/张/边 + 可调滑点</p>
+</header>
+
+<div class="panel">
+  <div class="form">
+    <div>
+      <label for="pb">5 年 PB 分位数上限（%）</label>
+      <input id="pb" type="number" value="60" min="20" max="95" step="1">
+    </div>
+    <div>
+      <label for="cr">权利金 / 宽度 下限（%）</label>
+      <input id="cr" type="number" value="30" min="5" max="90" step="1">
+    </div>
+    <div>
+      <label for="fr">保证金比例（%）</label>
+      <input id="fr" type="number" value="50" min="5" max="95" step="1">
+    </div>
+    <div>
+      <label for="ml">最大组数（留空 = 不限）</label>
+      <input id="ml" type="number" value="5000" min="1" step="100" placeholder="不限">
+    </div>
+    <div>
+      <label for="sl">滑点（元/张/边，1 元 ≈ 1 个最小变动价位）</label>
+      <input id="sl" type="number" value="2" min="0" max="200" step="0.5">
+    </div>
+    <div class="actions">
+      <button id="run">开始回测</button>
+      <button id="reset" class="ghost" type="button">恢复默认</button>
+      <span class="status" id="status"></span>
+    </div>
+  </div>
+</div>
+
+<div id="report" hidden>
+  <div class="banner" id="banner"></div>
+  <ul class="kpis" id="kpis"></ul>
+
+  <h2>一、资金曲线<span class="hint" id="eqHint"></span></h2>
+  <figure>
+    <svg id="chart" role="img" aria-label="资金曲线" viewBox="0 0 1000 420"></svg>
+    <figcaption id="cap"></figcaption>
+  </figure>
+
+  <h2>二、每轮持仓明细<span class="hint" id="roundHint"></span></h2>
+  <div class="table-wrapper scroll" role="region" aria-labelledby="t1" tabindex="0">
+    <table id="table-rounds">
+      <caption id="t1">开仓日 → 平仓日（到期前第 6 个交易日）；单组盈亏 = 权利金 − 平仓成本 − 10 元手续费</caption>
+      <thead><tr><th scope="col">#</th><th scope="col">开仓日</th><th scope="col">平仓日</th><th scope="col">到期月</th>
+        <th scope="col">行权价</th><th scope="col">组数</th><th scope="col">权利金/宽度</th><th scope="col">PB分位</th>
+        <th scope="col">标的开</th><th scope="col">标的平</th>
+        <th scope="col">单组盈亏</th><th scope="col">盈亏</th><th scope="col">开仓资金</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>三、逐年盈亏<span class="hint" id="yearHint"></span></h2>
+  <div class="table-wrapper" role="region" aria-labelledby="t2" tabindex="0">
+    <table id="table-year">
+      <thead><tr><th scope="col">年份</th><th scope="col">盈亏(万元)</th><th scope="col">轮数</th>
+        <th scope="col">当年胜率</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>四、月度收益统计</h2>
+  <div class="table-wrapper" role="region" aria-labelledby="t3" tabindex="0">
+    <table id="table-month">
+      <thead><tr><th scope="col">指标</th><th scope="col">数值</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>五、最好与最差的 5 轮</h2>
+  <div class="table-wrapper" role="region" aria-labelledby="t4" tabindex="0">
+    <table id="table-extreme">
+      <thead><tr><th scope="col">类型</th><th scope="col">开仓日</th><th scope="col">组数</th>
+        <th scope="col">单组盈亏</th><th scope="col">盈亏</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>六、结论</h2>
+  <div class="note" id="notes"></div>
+</div>
+
+<footer>
+  数据源：510050_options.sqlite + 乐咕乐股 PB · 引擎：webui/core.py · 页面无外部依赖
+</footer>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const fmt = (v,d=0)=> v==null?"–":Number(v).toLocaleString("zh-CN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = (v,d=1)=> v==null?"–":(Number(v)*100).toFixed(d)+"%";
+const $ = id => document.getElementById(id);
+function el(tag,attrs,parent){
+  const n=document.createElementNS(NS,tag);
+  for(const k in attrs)n.setAttribute(k,attrs[k]);
+  if(parent)parent.appendChild(n);
+  return n;
+}
+const ord = d => Date.parse(d+"T00:00:00Z")/86400000;
+
+function chart(EQ, peakDay, ddDay, ddp){
+  const svg=$("chart"), W=1000, H=420, m={l:84,r:74,t:18,b:34};
+  svg.innerHTML="";
+  if(!EQ || !EQ.length) return;
+  const minV=Math.min.apply(null,EQ.map(p=>p[1])), maxV=Math.max.apply(null,EQ.map(p=>p[1]));
+  const lo=Math.log10(Math.max(100,minV*0.9)), hi=Math.log10(maxV*1.06);
+  const t0=ord(EQ[0][0]), t1=ord(EQ[EQ.length-1][0]);
+  const y=v=>H-m.b-(Math.log10(Math.max(100,v))-lo)/(hi-lo)*(H-m.t-m.b);
+  const x=d=>m.l+(ord(d)-t0)/(t1-t0)*(W-m.l-m.r);
+  const ticks=[];
+  for(let e=Math.floor(Math.log10(Math.max(100,minV))); e<=Math.ceil(Math.log10(maxV)); e++){
+    [1,2,5].forEach(function(k){
+      const v=k*Math.pow(10,e);
+      if(v>=minV*0.9 && v<=maxV*1.06) ticks.push(v);
+    });
+  }
+  ticks.forEach(function(t){
+    el("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:"currentColor","stroke-opacity":0.12},svg);
+    const tx=el("text",{x:m.l-8,y:y(t)+4,"text-anchor":"end","font-size":11,
+      fill:"currentColor","fill-opacity":0.55},svg);
+    tx.textContent=fmt(t);
+  });
+  const years=Math.round((t1-t0)/365.25);
+  for(let i=0;i<=years;i++){
+    const y0=Math.floor(new Date(t0*86400000).getUTCFullYear())+i;
+    const d=y0+"-01-01";
+    if(ord(d)<t0||ord(d)>t1)continue;
+    const tx=el("text",{x:x(d),y:H-m.b+16,"text-anchor":"middle","font-size":11,
+      fill:"currentColor","fill-opacity":0.55},svg);
+    tx.textContent=y0;
+  }
+  if(peakDay && ddDay){
+    el("rect",{x:x(peakDay),y:m.t,width:Math.max(1,x(ddDay)-x(peakDay)),
+      height:H-m.t-m.b,fill:"#c62828","fill-opacity":0.07},svg);
+    const tx=el("text",{x:x(ddDay),y:m.t+14,"font-size":11,"text-anchor":"end",
+      fill:"#c62828","fill-opacity":0.8},svg);
+    tx.textContent="最大回撤 −"+pct(ddp);
+  }
+  const dpath=EQ.map((p,j)=>(j?"L":"M")+x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1)).join(" ");
+  el("path",{d:dpath,fill:"none",stroke:"#b45309","stroke-width":1.7,"stroke-linejoin":"round"},svg);
+  const last=EQ[EQ.length-1];
+  el("circle",{cx:x(last[0]),cy:y(last[1]),r:3.2,fill:"#b45309"},svg);
+  const lab=el("text",{x:W-m.r+6,y:y(last[1])+4,"font-size":11,fill:"currentColor","fill-opacity":0.7},svg);
+  lab.textContent=fmt(last[1]);
+}
+
+function render(D){
+  $("report").hidden = false;
+  const k=D.kpi, P=D.params;
+  const mlText = P.max_lots ? (P.max_lots + " 组") : "不限";
+  $("banner").innerHTML =
+    "<b>参数：</b>PB 分位 &lt; "+Math.round(P.pb_pct*100)+"%、权利金 ≥ "+Math.round(P.credit*100)+
+    "%、保证金 "+Math.round(P.frac*100)+"%、最大 "+mlText+"、滑点 "+(P.slip||0)+" 元/张/边。"+
+    "<b>结果：</b>30 万 → "+fmt(k.final)+" 元（"+pct(k.final/300000-1)+"），年化 "+pct(k.cagr)+
+    "，最大回撤 "+pct(k.ddp)+"，"+k.rounds+" 轮，胜率 "+pct(k.win)+"。";
+
+  const kp=$("kpis"); kp.innerHTML="";
+  [
+    ["期末资金", fmt(k.final), "总收益 "+pct(k.final/300000-1)],
+    ["年化", pct(k.cagr), "11.74 年"],
+    ["最大回撤", pct(k.ddp), fmt(k.dd)+" 元"],
+    ["轮数 / 胜率", k.rounds+" / "+pct(k.win), k.win_n+" 胜"],
+    ["单组均值 / 中位", k.per_mean.toFixed(1)+" / "+k.per_median.toFixed(1), "元/组"],
+    ["最大 / 最小手数", k.max_lots+" / "+k.min_lots, "组"],
+    ["持仓时间", fmt(k.hold_days)+" 天", "平均 "+k.avg_hold.toFixed(0)+" 天/轮"],
+  ].forEach(function(x){
+    const li=document.createElement("li");
+    li.innerHTML='<div class="kpi-label">'+x[0]+'</div><div class="kpi-value">'+x[1]+'</div>'+
+      '<div class="kpi-note">'+(x[2]||"")+'</div>';
+    kp.appendChild(li);
+  });
+
+  $("eqHint").textContent = "逐日盯市，"+D.equity.length+" 个采样点";
+  chart(D.equity, D.dd_peak_day, D.dd_day, k.ddp);
+  $("cap").textContent = D.dd_peak_day
+    ? "红色区间是最大回撤段："+D.dd_peak_day+" → "+D.dd_day+"（"+pct(k.ddp)+"）"
+    : "";
+
+  $("roundHint").textContent = k.rounds+" 轮，全部列出";
+  const rb=document.querySelector("#table-rounds tbody"); rb.innerHTML="";
+  D.rounds.forEach(function(r,i){
+    rb.innerHTML+='<tr><th scope="row">'+(i+1)+'</th><td>'+r.in+'</td><td>'+r.out+'</td><td>'+r.exp+'</td>'+
+      '<td>'+r.k1.toFixed(3)+' / '+r.k2.toFixed(3)+'</td><td>'+r.lots+'</td><td>'+pct(r.ratio)+'</td>'+
+      '<td>'+r.pb+'%</td><td>'+r.s_in.toFixed(3)+'</td><td>'+r.s_out.toFixed(3)+'</td>'+
+      '<td class="'+(r.per>=0?"pos":"neg")+'">'+r.per.toFixed(1)+'</td>'+
+      '<td class="'+(r.pnl>=0?"pos":"neg")+'">'+fmt(r.pnl)+'</td><td>'+fmt(r.cap)+'</td></tr>';
+  });
+
+  $("yearHint").textContent = D.yearly.length+" 个年度";
+  const yb=document.querySelector("#table-year tbody"); yb.innerHTML="";
+  D.yearly.forEach(function(y){
+    yb.innerHTML+='<tr><th scope="row">'+y.year+'</th>'+
+      '<td class="'+(y.pnl>=0?"pos":"neg")+'">'+fmt(y.pnl/10000)+'</td><td>'+y.n+'</td><td>'+pct(y.win)+'</td></tr>';
+  });
+  const sumP=D.yearly.reduce((a,b)=>a+b.pnl,0);
+  yb.innerHTML+='<tr class="tot"><th scope="row">合计</th><td>'+fmt(sumP/10000)+'</td><td>'+k.rounds+'</td><td>'+pct(k.win)+'</td></tr>';
+
+  const mb=document.querySelector("#table-month tbody"); mb.innerHTML="";
+  const M=D.monthly;
+  [["月均收益", pct(M.mean,2)],
+   ["月度波动（标准差）", pct(M.std,2)],
+   ["上涨月占比", pct(M.pos)+"（"+Math.round(M.pos*M.n)+" / "+M.n+"）"],
+   ["最好月份", M.best? pct(M.best[1],2)+"（"+M.best[0]+"）":"–"],
+   ["最差月份", M.worst? pct(M.worst[1],2)+"（"+M.worst[0]+"）":"–"],
+   ["年化 / 回撤", k.ddp? (k.cagr/k.ddp).toFixed(2):"–"]].forEach(function(r){
+    mb.innerHTML+='<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>';
+  });
+
+  const eb=document.querySelector("#table-extreme tbody"); eb.innerHTML="";
+  D.best.forEach(function(t){
+    eb.innerHTML+='<tr><th scope="row">最好</th><td>'+t.in+'</td><td>'+t.lots+'</td>'+
+      '<td class="pos">'+t.per.toFixed(1)+'</td><td class="pos">'+fmt(t.pnl)+'</td></tr>';
+  });
+  D.worst.forEach(function(t){
+    eb.innerHTML+='<tr><th scope="row">最差</th><td>'+t.in+'</td><td>'+t.lots+'</td>'+
+      '<td class="neg">'+t.per.toFixed(1)+'</td><td class="neg">'+fmt(t.pnl)+'</td></tr>';
+  });
+
+  // 自动结论
+  const ratio = k.ddp? k.cagr/k.ddp : 0;
+  const capHit = D.cap_hits.length ? D.cap_hits[0] : null;
+  $("notes").innerHTML =
+    '<h3>一、这个参数组合表现如何</h3>'+
+    '<p>期末 '+fmt(k.final)+' 元，年化 '+pct(k.cagr)+'，最大回撤 '+pct(k.ddp)+
+    '（'+fmt(k.dd)+' 元，'+(D.dd_peak_day||"–")+' → '+(D.dd_day||"–")+'），年化/回撤 '+ratio.toFixed(2)+'。'+
+    '一共 '+k.rounds+' 轮，'+k.win_n+' 轮盈利、'+(k.rounds-k.win_n)+' 轮亏损。</p>'+
+    '<h3>二、收益结构</h3>'+
+    '<p>单组盈亏均值 '+k.per_mean.toFixed(1)+' 元、中位 '+k.per_median.toFixed(1)+' 元'+
+    (k.per_mean < k.per_median ? '——<b>均值低于中位数，说明是"赢多输大"的卖方结构</b>，靠高胜率赚钱，但要防单轮尾部。' : '——均值高于中位数，收益偏厚。')+
+    ' 最大单轮 '+fmt(D.best[0]?D.best[0].pnl:0)+' 元，最差单轮 '+fmt(D.worst[0]?D.worst[0].pnl:0)+' 元。</p>'+
+    '<h3>三、风险提示</h3>'+
+    '<ul>'+
+    '<li>最大回撤 '+pct(k.ddp)+'：'+(k.ddp>0.6?'<b>已经超过 60%，属于高风险区间</b>，实盘前请确认能承受。':(k.ddp>0.4?'处于常见区间（40%~60%），属卖方策略的常态。':'相对温和（&lt;40%）。'))+'</li>'+
+    '<li>最大手数 '+k.max_lots+' 组：'+(P.max_lots && k.max_lots>=P.max_lots?'<b>已经打满 '+P.max_lots+' 组上限</b>（最早 '+capHit+'），之后收益只能线性增长。':'未触及 '+(P.max_lots||"不限")+' 组上限，仍可复利。')+'</li>'+
+    '<li>月度波动 '+pct(M.std,2)+'：单月可能出现 '+pct(M.worst?Math.abs(M.worst[1]):0,2)+' 级别的回撤。</li>'+
+    '</ul>'+
+    '<h3>四、使用建议</h3>'+
+    '<ul>'+
+    '<li>已计入滑点 '+(P.slip||0)+' 元/张/边（每轮 4 条腿 → 每组 '+(4*(P.slip||0))+' 元）；手续费 2.5 元/张/边。手数越大，实际滑点可能更高。</li>'+
+    '<li>参数是小样本拟合，<b>不要把"某个数字最好"当成规律</b>——之前 364 组扫描显示，只有保证金比例是单调可解释的维度。</li>'+
+    '<li>实盘建议：保证金 40%~60%、最大组数按账户规模定、每月末更新 PB 数据后重算分位。</li>'+
+    '</ul>';
+}
+
+async function runBacktest(){
+  const body = {
+    pb_pct: +$("pb").value, credit: +$("cr").value,
+    frac: +$("fr").value, max_lots: $("ml").value === "" ? null : +$("ml").value,
+    slip: +$("sl").value,
+  };
+  $("run").disabled = true;
+  $("status").textContent = "回测中…";
+  const t0 = performance.now();
+  try{
+    const res = await fetch("/api/backtest", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
+    const D = await res.json();
+    if(D.error) throw new Error(D.error);
+    render(D);
+    $("status").textContent = "完成，用时 "+((performance.now()-t0)/1000).toFixed(1)+"s（服务端 "+D.elapsed+"s）";
+  }catch(e){
+    $("status").textContent = "失败：" + e.message;
+  }finally{
+    $("run").disabled = false;
+  }
+}
+
+$("run").addEventListener("click", runBacktest);
+$("reset").addEventListener("click", function(){
+  $("pb").value=60; $("cr").value=30; $("fr").value=50; $("ml").value=5000; $("sl").value=2;
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Enter" && e.target.tagName === "INPUT") runBacktest();
+});
+runBacktest();
+</script>
+</body>
+</html>
