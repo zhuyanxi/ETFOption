@@ -135,7 +135,8 @@
   <h2>三、逐年盈亏<span class="hint" id="yearHint"></span></h2>
   <div class="table-wrapper" role="region" aria-labelledby="t2" tabindex="0">
     <table id="table-year">
-      <thead><tr><th scope="col">年份</th><th scope="col">盈亏(万元)</th><th scope="col">轮数</th>
+      <thead><tr><th scope="col">年份</th><th scope="col">期初资金</th><th scope="col">期末资金</th>
+        <th scope="col">期间收益率</th><th scope="col">盈亏(万元)</th><th scope="col">轮数</th>
         <th scope="col">当年胜率</th></tr></thead>
       <tbody></tbody>
     </table>
@@ -272,10 +273,15 @@ function render(D){
   const yb=document.querySelector("#table-year tbody"); yb.innerHTML="";
   D.yearly.forEach(function(y){
     yb.innerHTML+='<tr><th scope="row">'+y.year+'</th>'+
-      '<td class="'+(y.pnl>=0?"pos":"neg")+'">'+fmt(y.pnl/10000)+'</td><td>'+y.n+'</td><td>'+pct(y.win)+'</td></tr>';
+      '<td>'+fmt(y.cap_start)+'</td><td>'+fmt(y.cap_end)+'</td>'+
+      '<td class="'+(y.ret>=0?"pos":"neg")+'">'+pct(y.ret,2)+'</td>'+
+      '<td class="'+(y.pnl>=0?"pos":"neg")+'">'+fmt(y.pnl/10000)+'</td>'+
+      '<td>'+y.n+'</td><td>'+pct(y.win)+'</td></tr>';
   });
   const sumP=D.yearly.reduce((a,b)=>a+b.pnl,0);
-  yb.innerHTML+='<tr class="tot"><th scope="row">合计</th><td>'+fmt(sumP/10000)+'</td><td>'+k.rounds+'</td><td>'+pct(k.win)+'</td></tr>';
+  const firstCap=D.yearly.length?D.yearly[0].cap_start:300000;
+  yb.innerHTML+='<tr class="tot"><th scope="row">合计</th><td>'+fmt(firstCap)+'</td><td>'+fmt(k.final)+'</td>'+
+    '<td>'+pct(k.final/firstCap-1,2)+'</td><td>'+fmt(sumP/10000)+'</td><td>'+k.rounds+'</td><td>'+pct(k.win)+'</td></tr>';
 
   const mb=document.querySelector("#table-month tbody"); mb.innerHTML="";
   const M=D.monthly;

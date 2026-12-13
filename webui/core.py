@@ -151,11 +151,15 @@ def _assemble(trades, eq, final, pb_pct, credit, frac, max_lots, slip=0.0):
     by = {}
     for t in trades:
         y = t["in"][:4]
-        by.setdefault(y, {"pnl": 0.0, "n": 0, "win": 0})
-        by[y]["pnl"] += t["pnl"]
-        by[y]["n"] += 1
-        by[y]["win"] += 1 if t["pnl"] > 0 else 0
-    yearly = [{"year": y, "pnl": round(v["pnl"], 2), "n": v["n"], "win": v["win"] / v["n"]}
+        s = by.setdefault(y, {"pnl": 0.0, "n": 0, "win": 0,
+                              "cap_start": t["cap"], "cap_end": t["cap"]})
+        s["pnl"] += t["pnl"]
+        s["n"] += 1
+        s["win"] += 1 if t["pnl"] > 0 else 0
+        s["cap_end"] = t["cap"] + t["pnl"]
+    yearly = [{"year": y, "pnl": round(v["pnl"], 2), "n": v["n"], "win": v["win"] / v["n"],
+               "cap_start": round(v["cap_start"], 2), "cap_end": round(v["cap_end"], 2),
+               "ret": (v["cap_end"] / v["cap_start"] - 1) if v["cap_start"] else 0.0}
               for y, v in sorted(by.items())]
     # 月度
     monthly_pts = {}
