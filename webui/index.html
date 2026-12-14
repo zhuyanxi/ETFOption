@@ -173,7 +173,7 @@
   <div class="table-wrapper" role="region" aria-labelledby="t4" tabindex="0">
     <table id="table-extreme">
       <thead><tr><th scope="col">类型</th><th scope="col">开仓日</th><th scope="col">组数</th>
-        <th scope="col">单组盈亏</th><th scope="col">盈亏</th></tr></thead>
+        <th scope="col">单组盈亏</th><th scope="col">盈亏</th><th scope="col">收益率</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -334,11 +334,13 @@ function render(D){
   const eb=document.querySelector("#table-extreme tbody"); eb.innerHTML="";
   D.best.forEach(function(t){
     eb.innerHTML+='<tr><th scope="row">最好</th><td>'+t.in+'</td><td>'+t.lots+'</td>'+
-      '<td class="pos">'+t.per.toFixed(1)+'</td><td class="pos">'+fmt(t.pnl)+'</td></tr>';
+      '<td class="pos">'+t.per.toFixed(1)+'</td><td class="pos">'+fmt(t.pnl)+'</td>'+
+      '<td class="pos">'+pct(t.pnl/t.cap,2)+'</td></tr>';
   });
   D.worst.forEach(function(t){
     eb.innerHTML+='<tr><th scope="row">最差</th><td>'+t.in+'</td><td>'+t.lots+'</td>'+
-      '<td class="neg">'+t.per.toFixed(1)+'</td><td class="neg">'+fmt(t.pnl)+'</td></tr>';
+      '<td class="neg">'+t.per.toFixed(1)+'</td><td class="neg">'+fmt(t.pnl)+'</td>'+
+      '<td class="neg">'+pct(t.pnl/t.cap,2)+'</td></tr>';
   });
 
   // 自动结论
