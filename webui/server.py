@@ -27,10 +27,11 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        path = self.path.split("?")[0]
+        if path in ("/", "/index.html"):
             with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
                 self._send(200, f.read(), "text/html; charset=utf-8")
-        elif self.path == "/favicon.ico":
+        elif path == "/favicon.ico":
             self._send(204, b"")
         else:
             self._send(404, json.dumps({"error": "not found"}))
@@ -53,8 +54,12 @@ class Handler(BaseHTTPRequestHandler):
             fr = min(max(fr, 0.05), 0.95)
             t0 = time.time()
             slip = min(max(slip, 0), 200)
+            strategy = body.get("strategy") or "spread"
             with _lock:
-                res = core.run(pb, cr, fr, ml, slip)
+                if strategy == "butterfly":
+                    res = core.run_butterfly(pb, cr, fr, ml, slip)
+                else:
+                    res = core.run(pb, cr, fr, ml, slip)
             res["elapsed"] = round(time.time() - t0, 2)
             self._send(200, json.dumps(res, ensure_ascii=False))
         except Exception as e:  # noqa: BLE001

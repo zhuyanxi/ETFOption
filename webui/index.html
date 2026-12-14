@@ -31,6 +31,13 @@
   button:disabled{opacity:0.55;cursor:progress}
   button.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
   .status{font-size:13px;color:var(--ink-2)}
+  .tabs{display:flex;gap:6px;margin-top:16px;border-bottom:1px solid var(--line)}
+  .tab{padding:9px 18px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;
+    background:transparent;color:var(--ink-2);font:600 14px/1 inherit;cursor:pointer}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--panel);color:var(--ink);border-color:var(--line);
+    margin-bottom:-1px;padding-bottom:10px}
+  .strategy-hint{font-size:12.5px;color:var(--ink-2);margin:0 0 12px}
   .banner{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);
     border-radius:var(--radius);padding:14px 18px;margin-top:16px}
   ul.kpis{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
@@ -76,11 +83,16 @@
 <body>
 <div class="wrap">
 <header>
-  <h1>510050 期权价差回测系统</h1>
-  <p class="sub">认沽牛市价差 · 连续持仓 · 估值闸门 + 权利金过滤 · 30 万本金、2.5 元/张/边 + 可调滑点</p>
+  <h1>510050 期权回测系统</h1>
+  <p class="sub">连续持仓 · 估值闸门 + 权利金过滤 · 30 万本金、2.5 元/张/边 + 可调滑点</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="spread" role="tab" aria-selected="true">认沽价差回测</button>
+    <button class="tab" data-tab="fly" role="tab" aria-selected="false">铁蝶回测</button>
+  </nav>
 </header>
 
 <div class="panel">
+  <p class="strategy-hint" id="strategyHint"></p>
   <div class="form">
     <div>
       <label for="pb">5 年 PB 分位数上限（%）</label>
@@ -181,6 +193,18 @@ function el(tag,attrs,parent){
 }
 const ord = d => Date.parse(d+"T00:00:00Z")/86400000;
 
+const TABS = {
+  spread: {name:"认沽价差回测", strategy:"spread",
+    defaults:{pb:60, cr:30, fr:50, ml:5000, sl:2},
+    hint:"卖 ATM 认沽 1 张 + 买 ATM−0.1 认沽 1 张（共 2 张），一组保证金 1,000 元；权利金/宽度 = 开仓净权利金 ÷ 0.1 元；到期前第 6 个交易日平仓，平仓当日开下一月。",
+    data:null},
+  fly: {name:"铁蝶回测", strategy:"butterfly",
+    defaults:{pb:60, cr:30, fr:30, ml:2000, sl:2},
+    hint:"卖 ATM 认沽 + 买 ATM−0.1 认沽 + 卖 ATM 认购 + 买 ATM+0.1 认购（共 4 张），一组保证金 2,000 元；权利金/宽度 = 净权利金 ÷ 0.1 元；到期前第 6 个交易日平仓，平仓当日开下一月。",
+    data:null}
+};
+let active = "spread";
+
 function chart(EQ, peakDay, ddDay, ddp){
   const svg=$("chart"), W=1000, H=420, m={l:84,r:74,t:18,b:34};
   svg.innerHTML="";
@@ -231,9 +255,12 @@ function render(D){
   $("report").hidden = false;
   const k=D.kpi, P=D.params;
   const mlText = P.max_lots ? (P.max_lots + " 组") : "不限";
+  const isFly = P.strategy === "butterfly";
+  const marginPer = isFly ? 2000 : 1000;
+  document.querySelector("#table-rounds thead th:nth-child(5)").textContent = isFly ? "中间 / 下翼 / 上翼" : "行权价";
   $("banner").innerHTML =
-    "<b>参数：</b>PB 分位 &lt; "+Math.round(P.pb_pct*100)+"%、权利金 ≥ "+Math.round(P.credit*100)+
-    "%、保证金 "+Math.round(P.frac*100)+"%、最大 "+mlText+"、滑点 "+(P.slip||0)+" 元/张/边。"+
+    "<b>"+(isFly ? "铁蝶式" : "认沽牛市价差")+" ｜ 参数：</b>PB 分位 &lt; "+Math.round(P.pb_pct*100)+"%、权利金 ≥ "+Math.round(P.credit*100)+
+    "%、保证金 "+Math.round(P.frac*100)+"%、最大 "+mlText+"、滑点 "+(P.slip||0)+" 元/张/边（"+marginPer+" 元/组）。"+
     "<b>结果：</b>30 万 → "+fmt(k.final)+" 元（"+pct(k.final/300000-1)+"），年化 "+pct(k.cagr)+
     "，最大回撤 "+pct(k.ddp)+"，"+k.rounds+" 轮，胜率 "+pct(k.win)+"。";
 
@@ -262,8 +289,10 @@ function render(D){
   $("roundHint").textContent = k.rounds+" 轮，全部列出";
   const rb=document.querySelector("#table-rounds tbody"); rb.innerHTML="";
   D.rounds.forEach(function(r,i){
+    const strikes = isFly ? (r.k1.toFixed(3)+' / '+r.k2.toFixed(3)+' / '+r.kh.toFixed(3))
+                          : (r.k1.toFixed(3)+' / '+r.k2.toFixed(3));
     rb.innerHTML+='<tr><th scope="row">'+(i+1)+'</th><td>'+r.in+'</td><td>'+r.out+'</td><td>'+r.exp+'</td>'+
-      '<td>'+r.k1.toFixed(3)+' / '+r.k2.toFixed(3)+'</td><td>'+r.lots+'</td><td>'+pct(r.ratio)+'</td>'+
+      '<td>'+strikes+'</td><td>'+r.lots+'</td><td>'+pct(r.ratio)+'</td>'+
       '<td>'+r.pb+'%</td><td>'+r.s_in.toFixed(3)+'</td><td>'+r.s_out.toFixed(3)+'</td>'+
       '<td class="'+(r.per>=0?"pos":"neg")+'">'+r.per.toFixed(1)+'</td>'+
       '<td class="'+(r.pnl>=0?"pos":"neg")+'">'+fmt(r.pnl)+'</td><td>'+fmt(r.cap)+'</td></tr>';
@@ -332,6 +361,7 @@ function render(D){
 
 async function runBacktest(){
   const body = {
+    strategy: TABS[active].strategy,
     pb_pct: +$("pb").value, credit: +$("cr").value,
     frac: +$("fr").value, max_lots: $("ml").value === "" ? null : +$("ml").value,
     slip: +$("sl").value,
@@ -343,6 +373,7 @@ async function runBacktest(){
     const res = await fetch("/api/backtest", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
     const D = await res.json();
     if(D.error) throw new Error(D.error);
+    TABS[active].data = D;
     render(D);
     $("status").textContent = "完成，用时 "+((performance.now()-t0)/1000).toFixed(1)+"s（服务端 "+D.elapsed+"s）";
   }catch(e){
@@ -352,14 +383,41 @@ async function runBacktest(){
   }
 }
 
+function setParams(p){
+  $("pb").value=p.pb; $("cr").value=p.cr; $("fr").value=p.fr; $("ml").value=p.ml; $("sl").value=p.sl;
+}
+function getParams(){
+  return {pb:+$("pb").value, cr:+$("cr").value, fr:+$("fr").value,
+          ml:$("ml").value === "" ? null : +$("ml").value, sl:+$("sl").value};
+}
+function switchTab(key){
+  TABS[active].params = getParams();
+  active = key;
+  document.querySelectorAll(".tab").forEach(function(b){
+    const on = b.dataset.tab === key;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  const T = TABS[key];
+  setParams(T.params || T.defaults);
+  $("strategyHint").textContent = T.hint;
+  if(T.data) render(T.data);
+  else { $("report").hidden = true; runBacktest(); }
+  $("status").textContent = "";
+}
 $("run").addEventListener("click", runBacktest);
 $("reset").addEventListener("click", function(){
-  $("pb").value=60; $("cr").value=30; $("fr").value=50; $("ml").value=5000; $("sl").value=2;
+  setParams(TABS[active].defaults);
+});
+document.querySelectorAll(".tab").forEach(function(b){
+  b.addEventListener("click", function(){ switchTab(b.dataset.tab); });
 });
 document.addEventListener("keydown", function(e){
   if(e.key === "Enter" && e.target.tagName === "INPUT") runBacktest();
 });
-runBacktest();
+$("strategyHint").textContent = TABS[active].hint;
+const qs = new URLSearchParams(location.search);
+if((qs.get("tab")||"") === "fly"){ switchTab("fly"); } else { runBacktest(); }
 </script>
 </body>
 </html>

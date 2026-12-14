@@ -134,7 +134,136 @@ def run(pb_pct=0.60, credit=0.30, frac=0.50, max_lots=None, slip=0.0):
     return _assemble(trades, eq, cap, pb_pct, credit, frac, max_lots, slip)
 
 
-def _assemble(trades, eq, final, pb_pct, credit, frac, max_lots, slip=0.0):
+MARGIN_FLY = 2000.0
+WING = 0.1
+
+
+def run_butterfly(pb_pct=0.60, credit=0.30, frac=0.30, max_lots=None, slip=0.0):
+    """铁蝶式: 卖 ATM 认沽 + 买(ATM-WING)认沽, 卖 ATM 认购 + 买(ATM+WING)认购.
+    一组保证金 2,000 元; 权利金/宽度 = 净权利金 ÷ (WING x 10,000).
+    """
+    etf, by_exp, px, pb = _load()
+    pdates = [r[0] for r in pb]
+    pvals = [r[1] for r in pb]
+    cal = sorted(etf)
+    idx = {d: i for i, d in enumerate(cal)}
+    expiries = [e for e in sorted(by_exp) if e >= START]
+
+    def pct(d, w=60, mo=24):
+        i = bisect.bisect_right(pdates, d) - 1
+        if i < 0 or pvals[i] is None:
+            return None
+        hist = [v for v in pvals[max(0, i - w + 1):i + 1] if v is not None]
+        if len(hist) < mo:
+            return None
+        return sum(1 for v in hist if v < pvals[i]) / len(hist)
+
+    def exit_of(e):
+        if e in idx:
+            j = idx[e] - EXIT_BEFORE
+            return cal[j] if j > 0 else None
+        return cal[-1]
+
+    def pick_fly(exp, day):
+        itms = [(c, C.strike_on(c, day)) for c in by_exp.get(exp, [])
+                if c["list_date"] <= day and c["expiry_date"] >= day]
+        puts = [(c, k) for c, k in itms if c["side"] == "P"]
+        calls = [(c, k) for c, k in itms if c["side"] == "C"]
+        if not puts or not calls:
+            return None
+        S = etf[day]
+        cp, K = min(puts, key=lambda x: abs(x[1] - S))
+        cc = next((c for c, k in calls if abs(k - K) < 1e-9), None)
+        if cc is None:
+            return None
+        lows = [x for x in puts if x[1] < K - 1e-9]
+        highs = [x for x in calls if x[1] > K + 1e-9]
+        if not lows or not highs:
+            return None
+        lp, kl = min(lows, key=lambda x: abs(x[1] - (K - WING)))
+        lc, kh = min(highs, key=lambda x: abs(x[1] - (K + WING)))
+        return cp, lp, cc, lc, K, kl, kh
+
+    def legs_value(day, legs):
+        v = 0.0
+        for sign, c in zip((1, -1, 1, -1), legs):
+            p = px.get((c["security_id"], day))
+            if p is None:
+                return None
+            v += sign * p * C.unit_on(c, day)
+        return v
+
+    def try_open(day):
+        p = pct(day)
+        if p is None or p >= pb_pct:
+            return None
+        for e in expiries:
+            xd = exit_of(e)
+            if xd is None or xd <= day or idx[xd] <= idx[day]:
+                continue
+            got = pick_fly(e, day)
+            if not got:
+                return None
+            cp, lp, cc, lc, K, kl, kh = got
+            legs = (cp, lp, cc, lc)
+            val = legs_value(day, legs)
+            if val is None:
+                return None
+            width = WING * 10000.0
+            if val < credit * width:
+                return None
+            return e, xd, (legs, K, kl, kh, val, val / width, p)
+        return None
+
+    cap = INITIAL
+    eq, trades = [], []
+    peak = INITIAL
+    day = cal[idx[START]]
+    guard = 0
+    while guard < 3000:
+        guard += 1
+        if day not in idx or idx[day] >= len(cal) - 1:
+            break
+        r = try_open(day)
+        if not r:
+            nxt = next((x for x in expiries if x in idx and x > day), None)
+            if nxt is None:
+                break
+            day = cal[idx[nxt]]
+            continue
+        e, xd, (legs, K, kl, kh, cr, ratio, p) = r
+        lots = int(frac * cap // MARGIN_FLY)
+        if max_lots:
+            lots = min(lots, int(max_lots))
+        if lots < 1:
+            break
+        cost = legs_value(xd, legs)
+        if cost is None:
+            cost = cr
+        # 8 条腿: 开仓 4 + 平仓 4
+        per = cr - cost - FEE * 8 - slip * 8
+        pnl = lots * per
+        for j in range(idx[day] + 1, idx[xd] + 1):
+            d = cal[j]
+            val = legs_value(d, legs)
+            if val is None:
+                continue
+            v = cap + lots * (cr - val) - lots * slip * 4
+            eq.append([d, v])
+            peak = max(peak, v)
+        trades.append({"in": day, "out": xd, "exp": e,
+                       "k1": round(K, 3), "k2": round(kl, 3), "kh": round(kh, 3), "lots": lots,
+                       "ratio": round(ratio, 4), "pb": round((p or 0) * 100, 1),
+                       "s_in": round(etf[day], 3), "s_out": round(etf[xd], 3),
+                       "per": round(per, 2), "pnl": round(pnl, 2), "cap": round(cap, 2)})
+        cap += pnl
+        peak = max(peak, cap)
+        day = xd
+
+    return _assemble(trades, eq, cap, pb_pct, credit, frac, max_lots, slip, strategy="butterfly")
+
+
+def _assemble(trades, eq, final, pb_pct, credit, frac, max_lots, slip=0.0, strategy="spread"):
     peak, dd, ddp = INITIAL, 0.0, 0.0
     peak_day = eq[0][0] if eq else None
     dd_day = None
@@ -176,7 +305,8 @@ def _assemble(trades, eq, final, pb_pct, credit, frac, max_lots, slip=0.0):
     # 触顶
     cap_hits = [t["in"] for t in trades if max_lots and t["lots"] >= int(max_lots)]
     return {
-        "params": {"pb_pct": pb_pct, "credit": credit, "frac": frac, "max_lots": max_lots, "slip": slip},
+        "params": {"pb_pct": pb_pct, "credit": credit, "frac": frac, "max_lots": max_lots, "slip": slip,
+                   "strategy": strategy},
         "kpi": {
             "final": round(final, 2), "cagr": (final / INITIAL) ** (1 / YEARS) - 1,
             "ddp": ddp, "dd": round(dd, 2), "rounds": len(trades),
