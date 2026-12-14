@@ -45,7 +45,10 @@ def unit_on(c, d):
     return 10000.0 if d < c["adjust_date"] else 10000.0 * (c["strike"] / c["strike_after_adjust"])
 
 
-def pick(by_exp, exp, d, S):
+def pick(by_exp, exp, d, S, width=None):
+    """width: 买入腿与 ATM 的价差(元), 默认 WIDTH(=0.1)"""
+    if width is None:
+        width = WIDTH
     cands = []
     for c in by_exp.get(exp, []):
         if c["side"] != "P" or c["list_date"] > d or c["expiry_date"] < d:
@@ -58,7 +61,7 @@ def pick(by_exp, exp, d, S):
     lowers = [x for x in cands if x[1] < k1 - 1e-9]
     if not lowers:
         return None
-    c2, k2 = min(lowers, key=lambda x: abs(x[1] - (k1 - WIDTH)))
+    c2, k2 = min(lowers, key=lambda x: abs(x[1] - (k1 - width)))
     return c1, c2, k1, k2
 
 

@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """本地回测服务: 打开 http://127.0.0.1:8899 即可调参回测."""
+import datetime as dt
 import json
 import os
+import sqlite3
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,6 +13,22 @@ import core
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = 8899
 _lock = threading.Lock()
+STARTED = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _health():
+    db = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "510050_options.sqlite")
+    info = {"ok": True, "port": PORT, "started": STARTED, "db": os.path.basename(db)}
+    try:
+        con = sqlite3.connect(db)
+        r = con.execute("SELECT MAX(trade_date) FROM etf_daily").fetchone()[0]
+        info["data_end"] = r
+        info["contracts"] = con.execute("SELECT COUNT(*) FROM option_contract").fetchone()[0]
+        info["bars"] = con.execute("SELECT COUNT(*) FROM option_daily").fetchone()[0]
+        con.close()
+    except Exception as e:  # noqa: BLE001
+        info["error"] = str(e)
+    return info
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -31,6 +49,8 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
                 self._send(200, f.read(), "text/html; charset=utf-8")
+        elif path == "/api/health":
+            self._send(200, json.dumps(_health(), ensure_ascii=False))
         elif path == "/favicon.ico":
             self._send(204, b"")
         else:
@@ -49,17 +69,19 @@ class Handler(BaseHTTPRequestHandler):
             ml = body.get("max_lots")
             ml = int(ml) if ml not in (None, "", 0, "0") else None
             slip = float(body.get("slip", 0) or 0)
+            width = float(body.get("width", 0.1) or 0.1)
             pb = min(max(pb, 0.2), 0.95)
             cr = min(max(cr, 0.05), 0.9)
             fr = min(max(fr, 0.05), 0.95)
             t0 = time.time()
             slip = min(max(slip, 0), 200)
+            width = min(max(width, 0.01), 1.0)
             strategy = body.get("strategy") or "spread"
             with _lock:
                 if strategy == "butterfly":
                     res = core.run_butterfly(pb, cr, fr, ml, slip)
                 else:
-                    res = core.run(pb, cr, fr, ml, slip)
+                    res = core.run(pb, cr, fr, ml, slip, width)
             res["elapsed"] = round(time.time() - t0, 2)
             self._send(200, json.dumps(res, ensure_ascii=False))
         except Exception as e:  # noqa: BLE001

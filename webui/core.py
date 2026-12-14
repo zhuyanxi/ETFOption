@@ -34,8 +34,9 @@ def _load():
     return _cache["data"]
 
 
-def run(pb_pct=0.60, credit=0.30, frac=0.50, max_lots=None, slip=0.0):
-    """slip: 每张每边的滑点(元). 1 张 = 10,000 份, 1 元/张 = 0.0001 元/份 = 1 个最小变动价位."""
+def run(pb_pct=0.60, credit=0.30, frac=0.50, max_lots=None, slip=0.0, width=0.1):
+    """slip: 每张每边的滑点(元). 1 张 = 10,000 份, 1 元/张 = 0.0001 元/份 = 1 个最小变动价位.
+    width: 开仓时买入腿与 ATM 的价差(元), 默认 0.1."""
     etf, by_exp, px, pb = _load()
     pdates = [r[0] for r in pb]
     pvals = [r[1] for r in pb]
@@ -66,7 +67,7 @@ def run(pb_pct=0.60, credit=0.30, frac=0.50, max_lots=None, slip=0.0):
             xd = exit_of(e)
             if xd is None or xd <= day or idx[xd] <= idx[day]:
                 continue
-            got = C.pick(by_exp, e, day, etf[day])
+            got = C.pick(by_exp, e, day, etf[day], width)
             if not got:
                 return None
             c1, c2, k1, k2 = got
@@ -75,10 +76,10 @@ def run(pb_pct=0.60, credit=0.30, frac=0.50, max_lots=None, slip=0.0):
                 return None
             u1, u2 = C.unit_on(c1, day), C.unit_on(c2, day)
             cr = p1 * u1 - p2 * u2
-            width = abs(k1 - k2) * u1
-            if width <= 0 or cr < credit * width:
+            span = abs(k1 - k2) * u1
+            if span <= 0 or cr < credit * span:
                 return None
-            return e, xd, (c1, c2, k1, k2, cr, cr / width, p)
+            return e, xd, (c1, c2, k1, k2, cr, cr / span, p)
         return None
 
     cap = INITIAL
@@ -98,7 +99,8 @@ def run(pb_pct=0.60, credit=0.30, frac=0.50, max_lots=None, slip=0.0):
             day = cal[idx[nxt]]
             continue
         e, xd, (c1, c2, k1, k2, cr, ratio, p) = r
-        lots = int(frac * cap // MARGIN)
+        # 一组保证金 = 价差宽度 x 10,000（价差的最大亏损），width=0.1 时即 1,000 元
+        lots = int(frac * cap // (width * 10000))
         if max_lots:
             lots = min(lots, int(max_lots))
         if lots < 1:
@@ -131,7 +133,7 @@ def run(pb_pct=0.60, credit=0.30, frac=0.50, max_lots=None, slip=0.0):
         peak = max(peak, cap)
         day = xd
 
-    return _assemble(trades, eq, cap, pb_pct, credit, frac, max_lots, slip)
+    return _assemble(trades, eq, cap, pb_pct, credit, frac, max_lots, slip, width=width)
 
 
 MARGIN_FLY = 2000.0
@@ -263,7 +265,7 @@ def run_butterfly(pb_pct=0.60, credit=0.30, frac=0.30, max_lots=None, slip=0.0):
     return _assemble(trades, eq, cap, pb_pct, credit, frac, max_lots, slip, strategy="butterfly")
 
 
-def _assemble(trades, eq, final, pb_pct, credit, frac, max_lots, slip=0.0, strategy="spread"):
+def _assemble(trades, eq, final, pb_pct, credit, frac, max_lots, slip=0.0, strategy="spread", width=0.1):
     peak, dd, ddp = INITIAL, 0.0, 0.0
     peak_day = eq[0][0] if eq else None
     dd_day = None
@@ -306,7 +308,7 @@ def _assemble(trades, eq, final, pb_pct, credit, frac, max_lots, slip=0.0, strat
     cap_hits = [t["in"] for t in trades if max_lots and t["lots"] >= int(max_lots)]
     return {
         "params": {"pb_pct": pb_pct, "credit": credit, "frac": frac, "max_lots": max_lots, "slip": slip,
-                   "strategy": strategy},
+                   "strategy": strategy, "width": width},
         "kpi": {
             "final": round(final, 2), "cagr": (final / INITIAL) ** (1 / YEARS) - 1,
             "ddp": ddp, "dd": round(dd, 2), "rounds": len(trades),

@@ -31,6 +31,8 @@
   button:disabled{opacity:0.55;cursor:progress}
   button.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
   .status{font-size:13px;color:var(--ink-2)}
+  .svc{font-size:12.5px;color:var(--ink-2);margin:8px 0 0;font-variant-numeric:tabular-nums}
+  .svc .dot{color:#16a34a;margin-right:4px}
   .tabs{display:flex;gap:6px;margin-top:16px;border-bottom:1px solid var(--line)}
   .tab{padding:9px 18px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;
     background:transparent;color:var(--ink-2);font:600 14px/1 inherit;cursor:pointer}
@@ -85,6 +87,7 @@
 <header>
   <h1>510050 期权回测系统</h1>
   <p class="sub">连续持仓 · 估值闸门 + 权利金过滤 · 30 万本金、2.5 元/张/边 + 可调滑点</p>
+  <p class="svc" id="svc">● 正在检测后端服务…</p>
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="spread" role="tab" aria-selected="true">认沽价差回测</button>
     <button class="tab" data-tab="fly" role="tab" aria-selected="false">铁蝶回测</button>
@@ -113,6 +116,10 @@
     <div>
       <label for="sl">滑点（元/张/边，1 元 ≈ 1 个最小变动价位）</label>
       <input id="sl" type="number" value="2" min="0" max="200" step="0.5">
+    </div>
+    <div id="widthWrap">
+      <label for="wd">买入腿与 ATM 的价差（元）</label>
+      <input id="wd" type="number" value="0.1" min="0.01" max="1" step="0.05">
     </div>
     <div class="actions">
       <button id="run">开始回测</button>
@@ -195,8 +202,8 @@ const ord = d => Date.parse(d+"T00:00:00Z")/86400000;
 
 const TABS = {
   spread: {name:"认沽价差回测", strategy:"spread",
-    defaults:{pb:60, cr:30, fr:50, ml:5000, sl:2},
-    hint:"卖 ATM 认沽 1 张 + 买 ATM−0.1 认沽 1 张（共 2 张），一组保证金 1,000 元；权利金/宽度 = 开仓净权利金 ÷ 0.1 元；到期前第 6 个交易日平仓，平仓当日开下一月。",
+    defaults:{pb:60, cr:30, fr:50, ml:5000, sl:2, wd:0.1},
+    hint:"卖 ATM 认沽 1 张 + 买 (ATM − 价差) 认沽 1 张（共 2 张），一组保证金 1,000 元；权利金/宽度 = 开仓净权利金 ÷ (买入腿与 ATM 的价差 × 10,000)；到期前第 6 个交易日平仓，平仓当日开下一月。",
     data:null},
   fly: {name:"铁蝶回测", strategy:"butterfly",
     defaults:{pb:60, cr:30, fr:30, ml:2000, sl:2},
@@ -256,11 +263,12 @@ function render(D){
   const k=D.kpi, P=D.params;
   const mlText = P.max_lots ? (P.max_lots + " 组") : "不限";
   const isFly = P.strategy === "butterfly";
-  const marginPer = isFly ? 2000 : 1000;
+  const marginPer = isFly ? 2000 : Math.round((P.width || 0.1) * 10000);
+  const widthText = isFly ? "" : "、买入腿价差 "+(P.width||0.1)+" 元";
   document.querySelector("#table-rounds thead th:nth-child(5)").textContent = isFly ? "中间 / 下翼 / 上翼" : "行权价";
   $("banner").innerHTML =
     "<b>"+(isFly ? "铁蝶式" : "认沽牛市价差")+" ｜ 参数：</b>PB 分位 &lt; "+Math.round(P.pb_pct*100)+"%、权利金 ≥ "+Math.round(P.credit*100)+
-    "%、保证金 "+Math.round(P.frac*100)+"%、最大 "+mlText+"、滑点 "+(P.slip||0)+" 元/张/边（"+marginPer+" 元/组）。"+
+    "%、保证金 "+Math.round(P.frac*100)+"%、最大 "+mlText+"、滑点 "+(P.slip||0)+" 元/张/边"+widthText+"（"+marginPer+" 元/组）。"+
     "<b>结果：</b>30 万 → "+fmt(k.final)+" 元（"+pct(k.final/300000-1)+"），年化 "+pct(k.cagr)+
     "，最大回撤 "+pct(k.ddp)+"，"+k.rounds+" 轮，胜率 "+pct(k.win)+"。";
 
@@ -364,7 +372,7 @@ async function runBacktest(){
     strategy: TABS[active].strategy,
     pb_pct: +$("pb").value, credit: +$("cr").value,
     frac: +$("fr").value, max_lots: $("ml").value === "" ? null : +$("ml").value,
-    slip: +$("sl").value,
+    slip: +$("sl").value, width: +$("wd").value,
   };
   $("run").disabled = true;
   $("status").textContent = "回测中…";
@@ -385,10 +393,11 @@ async function runBacktest(){
 
 function setParams(p){
   $("pb").value=p.pb; $("cr").value=p.cr; $("fr").value=p.fr; $("ml").value=p.ml; $("sl").value=p.sl;
+  $("wd").value = p.wd == null ? 0.1 : p.wd;
 }
 function getParams(){
   return {pb:+$("pb").value, cr:+$("cr").value, fr:+$("fr").value,
-          ml:$("ml").value === "" ? null : +$("ml").value, sl:+$("sl").value};
+          ml:$("ml").value === "" ? null : +$("ml").value, sl:+$("sl").value, wd:+$("wd").value};
 }
 function switchTab(key){
   TABS[active].params = getParams();
@@ -401,6 +410,7 @@ function switchTab(key){
   const T = TABS[key];
   setParams(T.params || T.defaults);
   $("strategyHint").textContent = T.hint;
+  $("widthWrap").style.display = key === "spread" ? "" : "none";
   if(T.data) render(T.data);
   else { $("report").hidden = true; runBacktest(); }
   $("status").textContent = "";
@@ -414,6 +424,12 @@ document.querySelectorAll(".tab").forEach(function(b){
 });
 document.addEventListener("keydown", function(e){
   if(e.key === "Enter" && e.target.tagName === "INPUT") runBacktest();
+});
+fetch("/api/health").then(r=>r.json()).then(function(h){
+  $("svc").innerHTML = '<span class="dot">●</span>后端服务运行中：端口 '+h.port+'，启动于 '+h.started+
+    '，数据至 '+h.data_end+'（'+Number(h.contracts).toLocaleString()+' 个合约 / '+Number(h.bars).toLocaleString()+' 根日K线）';
+}).catch(function(){
+  $("svc").innerHTML = '<span style="color:#c62828">●</span>后端服务未连接';
 });
 $("strategyHint").textContent = TABS[active].hint;
 const qs = new URLSearchParams(location.search);
